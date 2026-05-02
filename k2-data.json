@@ -1,0 +1,142 @@
+{
+  "k2_cashsessions": [
+    {
+      "id": "cc1777736717999",
+      "date": "2026-05-02",
+      "shift": "evening",
+      "cashierId": "u1",
+      "cashierName": "Administrator",
+      "cashSales": 8000000,
+      "transfers": [
+        {
+          "id": "i1777739783262",
+          "ref": "aaaaaa",
+          "currency": "LAK",
+          "originalAmount": 1000000,
+          "amount": 1000000
+        },
+        {
+          "id": "i1777739938020",
+          "ref": "ເງິນບາດ",
+          "currency": "THB",
+          "originalAmount": 1500,
+          "amount": 1027500
+        }
+      ],
+      "debts": [
+        {
+          "id": "i1777739821532",
+          "name": "aaaaa",
+          "note": "",
+          "currency": "LAK",
+          "originalAmount": 1000000,
+          "amount": 1000000
+        }
+      ],
+      "returns": [],
+      "expenses": [
+        {
+          "id": "i1777739836924",
+          "desc": "1000000",
+          "currency": "LAK",
+          "originalAmount": 1000000,
+          "amount": 1000000
+        }
+      ],
+      "status": "open",
+      "note": "",
+      "posTotalSales": 10000000,
+      "posTotalCurrency": "LAK",
+      "posTotalOriginal": 10000000,
+      "cashSalesCurrency": "LAK",
+      "cashSalesOriginal": 8000000
+    }
+  ],
+  "k2_fxrates": {
+    "USD": 21800,
+    "THB": 685,
+    "CNY": 2900
+  },
+  "payroll_employees": [
+    {
+      "id": "1777729014133",
+      "code": "test",
+      "firstname": "test",
+      "lastname": "test",
+      "dob": "",
+      "gender": "male",
+      "phone": "",
+      "email": "",
+      "position": "ຜູ້ຈັດການສາຂາ",
+      "dept": "ສາງສິນຄ້າ",
+      "startdate": "",
+      "contract": "permanent",
+      "status": "active",
+      "baseSalary": 3500000,
+      "positionAllow": 0,
+      "transportAllow": 0,
+      "utilityAllow": 0,
+      "ot": 0,
+      "bonus": 0,
+      "otherDeduct": 0,
+      "note": "",
+      "holidayPay": 0,
+      "diligenceAllow": 0,
+      "specialAllow": 0,
+      "absentDays": 3,
+      "absentDeductPerDay": 100000,
+      "errorDeduct": 0
+    }
+  ],
+  "k2_advances": [
+    {
+      "id": "adv1777730931597",
+      "empId": "1777729014133",
+      "date": "2026-05-02",
+      "amount": 300000,
+      "note": ""
+    }
+  ],
+  "k2_users": [
+    {
+      "id": "u1",
+      "username": "admin",
+      "password": "123456",
+      "fullname": "Administrator",
+      "role": "admin",
+      "active": true,
+      "perms": {
+        "dashboard": 1,
+        "employees": 1,
+        "payroll": 1,
+        "advance": 1,
+        "cashcheck": 1,
+        "cashflow": 1,
+        "reports": 1,
+        "payslip": 1,
+        "settings": 1,
+        "users": 1
+      }
+    },
+    {
+      "id": "u1777731244769",
+      "username": "test",
+      "password": "test",
+      "fullname": "aaaa bbbbb",
+      "role": "staff",
+      "active": true,
+      "perms": {
+        "dashboard": 0,
+        "employees": 0,
+        "payroll": 0,
+        "advance": 0,
+        "cashcheck": 1,
+        "cashflow": 0,
+        "reports": 0,
+        "payslip": 0,
+        "settings": 0,
+        "users": 0
+      }
+    }
+  ]
+}

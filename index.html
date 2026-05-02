@@ -1,0 +1,3848 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K2 - ລະບົບຄຸ້ມຄອງເງິນເດືອນ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Lao:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e429f;
+    --primary-light: #e8f0fe;
+    --success: #0e9f6e;
+    --success-light: #def7ec;
+    --warning: #d97706;
+    --warning-light: #fef3c7;
+    --danger: #e02424;
+    --danger-light: #fde8e8;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --sidebar-w: 250px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Serif Lao', 'Segoe UI', serif; background: var(--gray-50); color: var(--gray-800); display: flex; min-height: 100vh; font-size: 14px; }
+
+  /* Sidebar */
+  .sidebar { width: var(--sidebar-w); background: var(--gray-900); color: #fff; display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 100; }
+  .sidebar-header { padding: 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .sidebar-logo { display: flex; align-items: center; gap: 10px; }
+  .sidebar-logo .icon { width: 36px; height: 36px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .sidebar-logo .title { font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .sidebar-logo .subtitle { font-size: 11px; color: var(--gray-400); }
+  .sidebar-nav { flex: 1; padding: 12px 0; overflow-y: auto; }
+  .nav-section { padding: 6px 16px 4px; font-size: 10px; text-transform: uppercase; color: var(--gray-500); letter-spacing: 0.8px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; cursor: pointer; border-radius: 0; transition: all 0.15s; color: var(--gray-300); font-size: 13px; border-left: 3px solid transparent; }
+  .nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+  .nav-item.active { background: rgba(26,86,219,0.2); color: #fff; border-left-color: var(--primary); }
+  .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  .sidebar-footer { padding: 16px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: var(--gray-500); }
+
+  /* Main Content */
+  .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+  .topbar { background: #fff; border-bottom: 1px solid var(--gray-200); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+  .topbar-title { font-size: 18px; font-weight: 700; color: var(--gray-900); }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .month-selector { display: flex; align-items: center; gap: 8px; background: var(--gray-100); padding: 6px 12px; border-radius: 8px; }
+  .month-selector select { background: none; border: none; font-size: 13px; font-weight: 600; color: var(--gray-700); cursor: pointer; outline: none; }
+  .btn { padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #057a55; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { background: #c81e1e; }
+  .btn-outline { background: #fff; color: var(--gray-700); border: 1px solid var(--gray-300); }
+  .btn-outline:hover { background: var(--gray-50); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+  .content { padding: 24px; flex: 1; }
+
+  /* Pages */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Stats Cards */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: #fff; border-radius: 12px; padding: 20px; border: 1px solid var(--gray-200); }
+  .stat-card .stat-label { font-size: 12px; color: var(--gray-500); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-card .stat-value { font-size: 24px; font-weight: 800; color: var(--gray-900); margin-top: 6px; }
+  .stat-card .stat-sub { font-size: 12px; color: var(--gray-500); margin-top: 4px; }
+  .stat-card .stat-icon { font-size: 28px; margin-bottom: 8px; }
+
+  /* Cards */
+  .card { background: #fff; border-radius: 12px; border: 1px solid var(--gray-200); overflow: hidden; }
+  .card-header { padding: 16px 20px; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--gray-900); }
+  .card-body { padding: 20px; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--gray-50); padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--gray-200); white-space: nowrap; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--gray-50); }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .badge-success { background: var(--success-light); color: #057a55; }
+  .badge-warning { background: var(--warning-light); color: #92400e; }
+  .badge-danger { background: var(--danger-light); color: #9b1c1c; }
+  .badge-primary { background: var(--primary-light); color: var(--primary-dark); }
+
+  /* Modal */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center; }
+  .modal-overlay.show { display: flex; }
+  .modal { background: #fff; border-radius: 16px; width: 600px; max-width: 95vw; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+  .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: #fff; z-index: 1; }
+  .modal-title { font-size: 16px; font-weight: 700; }
+  .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--gray-400); padding: 4px; border-radius: 4px; }
+  .modal-close:hover { color: var(--gray-700); background: var(--gray-100); }
+  .modal-body { padding: 24px; }
+  .modal-footer { padding: 16px 24px; border-top: 1px solid var(--gray-200); display: flex; justify-content: flex-end; gap: 10px; }
+
+  /* Form */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 12px; font-weight: 700; color: var(--gray-700); }
+  input, select, textarea { padding: 9px 12px; border: 1px solid var(--gray-300); border-radius: 8px; font-size: 13px; color: var(--gray-800); outline: none; transition: border-color 0.15s; width: 100%; font-family: inherit; }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,86,219,0.1); }
+  .form-section { margin-bottom: 20px; }
+  .form-section-title { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid var(--primary-light); }
+
+  /* Search */
+  .search-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .search-input { flex: 1; position: relative; }
+  .search-input input { padding-left: 36px; }
+  .search-input::before { content: '🔍'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 14px; }
+
+  /* Payroll Calc */
+  .calc-section { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .calc-box { background: var(--gray-50); border-radius: 10px; padding: 16px; }
+  .calc-box-title { font-size: 13px; font-weight: 700; color: var(--gray-700); margin-bottom: 12px; }
+  .calc-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--gray-200); font-size: 13px; }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-row.total { font-weight: 700; color: var(--gray-900); font-size: 14px; border-top: 2px solid var(--gray-300); margin-top: 6px; padding-top: 10px; }
+  .calc-row .label { color: var(--gray-600); }
+  .calc-row .value { font-weight: 600; }
+  .calc-row .value.green { color: var(--success); }
+  .calc-row .value.red { color: var(--danger); }
+  .calc-input-row { display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-bottom:1px dashed var(--gray-200); font-size:13px; gap:8px; }
+  .calc-input-row .label { color:var(--gray-600); white-space:nowrap; flex:1; }
+  .calc-input-row input[type=number] { width:120px; padding:4px 8px; border:1px solid var(--gray-300); border-radius:6px; font-family:inherit; font-size:13px; text-align:right; background:#fff; color:var(--gray-900); }
+  .calc-input-row input[type=number]:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 2px var(--primary-light); }
+  .calc-absent-group { background:rgba(239,68,68,0.04); border:1px solid rgba(239,68,68,0.15); border-radius:8px; padding:8px 10px; margin:4px 0 8px; }
+  .calc-absent-group .calc-input-row { border-bottom:1px dashed rgba(239,68,68,0.15); }
+  .calc-absent-group .calc-input-row:last-child { border-bottom:none; }
+
+  /* Report */
+  .report-header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .report-header h2 { font-size: 20px; margin-bottom: 4px; }
+  .report-header p { opacity: 0.8; font-size: 13px; }
+
+  /* Tax Table */
+  .tax-info { background: var(--primary-light); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .tax-info h4 { color: var(--primary-dark); margin-bottom: 10px; font-size: 13px; }
+
+  /* Print Payslip */
+  .payslip { max-width: 600px; margin: 0 auto; background: #fff; border: 2px solid var(--gray-200); border-radius: 12px; padding: 30px; }
+  .payslip-header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 16px; margin-bottom: 20px; }
+  .payslip-header h2 { color: var(--primary); font-size: 20px; }
+  .payslip-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; font-size: 13px; }
+  .payslip-info .info-item { display: flex; gap: 8px; }
+  .payslip-info .info-label { font-weight: 600; color: var(--gray-600); min-width: 100px; }
+
+  /* Alerts */
+  .alert { padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .alert-info { background: var(--primary-light); color: var(--primary-dark); }
+
+  /* Empty state */
+  .empty-state { text-align: center; padding: 48px 24px; color: var(--gray-400); }
+  .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state h3 { font-size: 16px; color: var(--gray-600); margin-bottom: 6px; }
+
+  /* Dashboard chart bars */
+  .dept-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .dept-bar .dept-name { min-width: 120px; font-size: 12px; color: var(--gray-600); }
+  .dept-bar .bar-track { flex: 1; height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+  .dept-bar .bar-fill { height: 100%; background: var(--primary); border-radius: 4px; transition: width 0.5s; }
+  .dept-bar .dept-val { min-width: 80px; text-align: right; font-size: 12px; font-weight: 600; color: var(--gray-700); }
+
+  /* ===== LOGIN ===== */
+  .login-overlay { position:fixed; inset:0; background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%); z-index:9999; display:flex; align-items:center; justify-content:center; }
+  .login-box { background:#fff; border-radius:20px; padding:40px; width:400px; max-width:95vw; box-shadow:0 25px 80px rgba(0,0,0,0.4); }
+  .login-logo { text-align:center; margin-bottom:28px; }
+  .login-logo .logo-icon { width:90px; height:90px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; margin-bottom:8px; overflow:hidden; }
+  .login-logo h1 { font-size:24px; font-weight:800; color:var(--gray-900); }
+  .login-logo p { font-size:13px; color:var(--gray-500); margin-top:2px; }
+  .login-error { background:var(--danger-light); color:var(--danger); padding:10px 14px; border-radius:8px; font-size:13px; margin-bottom:14px; display:none; }
+
+  /* ===== TOPBAR USER ===== */
+  .user-badge { display:flex; align-items:center; gap:8px; background:var(--gray-100); padding:6px 12px; border-radius:8px; cursor:pointer; }
+  .user-badge .avatar { width:28px; height:28px; background:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:12px; }
+  .user-badge .uname { font-size:13px; font-weight:600; color:var(--gray-700); }
+  .user-badge .urole { font-size:10px; color:var(--gray-500); }
+
+  /* ===== PERM GRID ===== */
+  .perm-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .perm-item { display:flex; align-items:center; gap:8px; padding:8px 10px; background:var(--gray-50); border-radius:8px; border:1px solid var(--gray-200); font-size:13px; }
+  .perm-item input[type=checkbox] { width:16px; height:16px; accent-color:var(--primary); cursor:pointer; }
+  .nav-item.hidden { display:none; }
+
+  /* ===== CASHCHECK ===== */
+  .cc-section { background:#fff; border-radius:12px; border:1px solid var(--gray-200); margin-bottom:14px; overflow:hidden; }
+  .cc-section-head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--gray-50); border-bottom:1px solid var(--gray-200); cursor:pointer; user-select:none; }
+  .cc-section-head .cc-sec-title { font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px; }
+  .cc-section-head .cc-sec-total { font-weight:700; font-size:14px; }
+  .cc-section-body { padding:12px 16px; }
+  .cc-line { display:grid; grid-template-columns:1fr 1fr 140px 36px; gap:8px; align-items:center; margin-bottom:8px; }
+  .cc-line-3 { grid-template-columns:1fr 140px 36px; }
+  .cc-line-header { font-size:11px; font-weight:700; color:var(--gray-500); text-transform:uppercase; padding:0 2px; margin-bottom:4px; display:grid; gap:8px; }
+  .cc-add-row { display:flex; gap:8px; margin-top:8px; }
+  .cc-summary-box { background:linear-gradient(135deg,var(--gray-900),var(--gray-800)); color:#fff; border-radius:12px; padding:20px 24px; }
+  .cc-sum-row { display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:13px; }
+  .cc-sum-row:last-child { border-bottom:none; }
+  .cc-sum-row.total-row { font-size:16px; font-weight:800; padding-top:12px; margin-top:4px; border-top:2px solid rgba(255,255,255,0.2); }
+  .cc-sum-row .lbl { color:rgba(255,255,255,0.75); }
+  .cc-sum-row .val { font-weight:700; }
+  .cc-sum-row .val.green { color:#34d399; }
+  .cc-sum-row .val.red { color:#f87171; }
+  .cc-sum-row .val.yellow { color:#fbbf24; }
+  .shift-badge { display:inline-block; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+  .shift-m { background:#dbeafe; color:#1e40af; }
+  .shift-a { background:#fef3c7; color:#92400e; }
+  .shift-e { background:#ede9fe; color:#5b21b6; }
+
+  /* ===== RESPONSIVE — TABLET (≤1024px) ===== */
+  @media (max-width: 1024px) {
+    :root { --sidebar-w: 220px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .content { padding: 16px; }
+    .topbar { padding: 12px 16px; }
+    #page-payroll > div { grid-template-columns: 260px 1fr !important; }
+    .cc-summary-box { padding: 16px; }
+  }
+
+  /* ===== RESPONSIVE — MOBILE (≤640px) ===== */
+  @media (max-width: 640px) {
+    :root { --sidebar-w: 260px; }
+
+    /* Sidebar: off-canvas on mobile */
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      z-index: 200;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+    }
+    .sidebar.sidebar-open { transform: translateX(0); }
+
+    /* Main: full width */
+    .main { margin-left: 0 !important; }
+
+    /* Topbar */
+    #hamburger-btn { display: inline-flex !important; }
+    .topbar { padding: 10px 14px; gap: 8px; }
+    .topbar-title { font-size: 15px; }
+    .month-selector { padding: 5px 8px; gap: 4px; }
+    .month-selector select { font-size: 12px; }
+    .user-badge .uname, .user-badge .urole { display: none; }
+
+    /* Content */
+    .content { padding: 12px; }
+
+    /* Stats */
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-card { padding: 14px 12px; }
+    .stat-card .stat-value { font-size: 18px; }
+    .stat-card .stat-icon { font-size: 22px; margin-bottom: 4px; }
+
+    /* Cards */
+    .card-header { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+    .card-body { padding: 14px; }
+
+    /* Forms */
+    .form-grid { grid-template-columns: 1fr !important; }
+    .form-group.full { grid-column: 1 !important; }
+
+    /* Payroll layout: stack */
+    #page-payroll > div { grid-template-columns: 1fr !important; }
+    #payroll-emp-list { max-height: 200px !important; }
+
+    /* Calc section: stack */
+    .calc-section { grid-template-columns: 1fr !important; gap: 14px; }
+    .calc-input-row input[type=number] { width: 100px; }
+
+    /* Advance page: stack */
+    #page-advance > div[style*="grid-template-columns:1fr 1fr"] {
+      display: flex !important; flex-direction: column;
+    }
+
+    /* Cashcheck detail: stack */
+    #cc-detail-panel > div[style*="grid-template-columns:1fr 360px"] {
+      display: flex !important; flex-direction: column;
+    }
+
+    /* Summary box */
+    .cc-summary-box { padding: 14px; }
+    .cc-sum-row.total-row { font-size: 14px; }
+
+    /* Reports stats: 2 cols */
+    .stats-grid[style*="repeat(4,1fr)"] { grid-template-columns: repeat(2,1fr) !important; }
+
+    /* Tables: tighter */
+    th, td { padding: 8px 10px; font-size: 12px; }
+
+    /* Modal */
+    .modal { width: 96vw !important; max-width: 96vw !important; margin: 8px; border-radius: 12px; }
+    .modal-body { padding: 16px; }
+
+    /* Dashboard 2-col grid: stack */
+    #page-dashboard > div[style*="grid-template-columns:1fr 1fr"] {
+      display: flex !important; flex-direction: column;
+    }
+
+    /* Payslip info */
+    .payslip-info { grid-template-columns: 1fr !important; }
+
+    /* Cashcheck add rows */
+    .cc-add-row { flex-wrap: wrap; }
+    .cc-add-row input[style*="flex:1"] { flex: 1 1 100% !important; }
+
+    /* Search bar: wrap */
+    .search-bar { flex-wrap: wrap; }
+    .search-bar select { width: 100% !important; }
+
+    /* Topbar right: compact */
+    .topbar-right { gap: 6px; }
+
+    /* Buttons: smaller on mobile */
+    .btn { padding: 7px 12px; font-size: 12px; }
+    .btn-sm { padding: 4px 8px; font-size: 11px; }
+
+    /* Perm grid: 1 col */
+    .perm-grid { grid-template-columns: 1fr !important; }
+
+    /* Shift badge */
+    .shift-badge { font-size: 10px; padding: 1px 6px; }
+
+    /* CC section body */
+    .cc-section-body { padding: 10px 12px; }
+
+    /* CC add row inputs */
+    #cc-detail-panel input[style*="flex:1"] { flex: 1 1 120px !important; min-width: 80px; }
+    #cc-detail-panel input[style*="width:110px"],
+    #cc-detail-panel input[style*="width:100px"] { width: 80px !important; }
+  }
+
+  /* Extra small (≤400px) */
+  @media (max-width: 400px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat-card .stat-value { font-size: 16px; }
+    .topbar-title { font-size: 13px; }
+  }
+
+  @media print {
+    .sidebar, .topbar, .no-print { display: none !important; }
+    .main { margin-left: 0; }
+    body { background: white; }
+  }
+
+  /* ===== CASHFLOW STYLES ===== */
+  .cf-tabs { display: flex; gap: 4px; background: var(--gray-100); padding: 4px; border-radius: 10px; margin-bottom: 20px; }
+  .cf-tab { flex: 1; padding: 8px 12px; border-radius: 8px; border: none; background: none; font-size: 13px; font-weight: 600; color: var(--gray-500); cursor: pointer; transition: all 0.15s; font-family: inherit; text-align: center; }
+  .cf-tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .cf-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .cf-sum-card { border-radius: 12px; padding: 18px 20px; }
+  .cf-sum-card.income { background: linear-gradient(135deg, #0e9f6e, #057a55); color: #fff; }
+  .cf-sum-card.expense { background: linear-gradient(135deg, #e02424, #c81e1e); color: #fff; }
+  .cf-sum-card.balance { background: linear-gradient(135deg, #1a56db, #1e429f); color: #fff; }
+  .cf-sum-card .cf-sum-label { font-size: 12px; opacity: 0.85; margin-bottom: 6px; }
+  .cf-sum-card .cf-sum-value { font-size: 22px; font-weight: 800; }
+  .cf-sum-card .cf-sum-count { font-size: 11px; opacity: 0.75; margin-top: 4px; }
+  .cf-type-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .cf-type-income { background: var(--success-light); color: #057a55; }
+  .cf-type-expense { background: var(--danger-light); color: #c81e1e; }
+  .cf-amount-income { color: var(--success); font-weight: 700; }
+  .cf-amount-expense { color: var(--danger); font-weight: 700; }
+  .cf-group-header { background: var(--gray-50); padding: 8px 14px; font-size: 12px; font-weight: 700; color: var(--gray-600); border-bottom: 1px solid var(--gray-200); border-top: 1px solid var(--gray-200); }
+  .cf-bar-wrap { display: flex; gap: 4px; align-items: flex-end; height: 80px; margin-top: 8px; }
+  .cf-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .cf-bar-income { background: var(--success); border-radius: 3px 3px 0 0; min-height: 2px; transition: height 0.4s; }
+  .cf-bar-expense { background: var(--danger); border-radius: 3px 3px 0 0; min-height: 2px; transition: height 0.4s; }
+  .cf-bar-label { font-size: 9px; color: var(--gray-500); }
+</style>
+</head>
+<body>
+
+<!-- LOGIN OVERLAY -->
+<div class="login-overlay" id="login-overlay">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="logo-icon"><img src="logo.png" style="width:100%;height:100%;object-fit:contain"></div>
+      <h1 style="margin-top:4px">K2</h1>
+      <p>ລະບົບຄຸ້ມຄອງເງິນເດືອນ Supermarket</p>
+    </div>
+    <div class="login-error" id="login-error"><span>❌ ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ</span></div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>ຊື່ຜູ້ໃຊ້ງານ</label>
+      <input type="text" id="login-username" placeholder="username" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="form-group" style="margin-bottom:20px">
+      <label>ລະຫັດຜ່ານ</label>
+      <div style="position:relative">
+        <input type="password" id="login-password" placeholder="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()" style="padding-right:40px">
+        <button type="button" onclick="togglePwd()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px" id="pwd-eye">👁️</button>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="login-btn" style="width:100%;justify-content:center;padding:12px" onclick="doLogin()">🔐 ເຂົ້າສູ່ລະບົບ</button>
+    <div id="server-status" style="display:none;justify-content:center;margin-top:10px"></div>
+    <div style="text-align:center;margin-top:12px;font-size:11px;color:rgba(255,255,255,0.4)">ຕ້ອງ Run start.bat ແລ້ວໄປທີ່ http://localhost:3000</div>
+  </div>
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="icon" style="background:none;padding:0;overflow:hidden"><img src="logo.png" style="width:36px;height:36px;object-fit:contain"></div>
+      <div>
+        <div class="title">K2</div>
+        <div class="subtitle">ລະບົບຄຸ້ມຄອງເງິນເດືອນ</div>
+      </div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">ຫຼັກ</div>
+    <div id="nav-dashboard" class="nav-item active" onclick="showPage('dashboard')">
+      <span class="nav-icon">📊</span> Dashboard
+    </div>
+    <div class="nav-section">ຂໍ້ມູນ</div>
+    <div id="nav-employees" class="nav-item" onclick="showPage('employees')">
+      <span class="nav-icon">👥</span> ພະນັກງານ
+    </div>
+    <div class="nav-section">ການຄຳນວນ</div>
+    <div id="nav-payroll" class="nav-item" onclick="showPage('payroll')">
+      <span class="nav-icon">💵</span> ຄຳນວນເງິນເດືອນ
+    </div>
+    <div id="nav-advance" class="nav-item" onclick="showPage('advance')">
+      <span class="nav-icon">💸</span> ເບີກເງິນລ່ວງໜ້າ
+    </div>
+    <div class="nav-section">ຮ້ານຄ້າ</div>
+    <div id="nav-cashcheck" class="nav-item" onclick="showPage('cashcheck')">
+      <span class="nav-icon">🧮</span> ເຊັກເງິນ Cashier
+    </div>
+    <div class="nav-section">ລາຍຮັບ-ລາຍຈ່າຍ</div>
+    <div id="nav-cashflow" class="nav-item" onclick="showPage('cashflow')">
+      <span class="nav-icon">📈</span> ລາຍຮັບ-ລາຍຈ່າຍ
+    </div>
+    <div class="nav-section">ຕັ້ງຄ່າ</div>
+    <div id="nav-users" class="nav-item" onclick="showPage('users')">
+      <span class="nav-icon">👤</span> ຜູ້ໃຊ້ງານ
+    </div>
+    <div id="nav-settings" class="nav-item" onclick="showPage('settings')">
+      <span class="nav-icon">⚙️</span> ຕັ້ງຄ່າລະບົບ
+    </div>
+    <div class="nav-section">ລາຍງານ</div>
+    <div id="nav-reports" class="nav-item" onclick="showPage('reports')">
+      <span class="nav-icon">📄</span> ລາຍງານປະຈຳເດືອນ
+    </div>
+    <div id="nav-payslip" class="nav-item" onclick="showPage('payslip')">
+      <span class="nav-icon">🖨️</span> ສ້າງໃບຈ່າຍເງິນ
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div id="sidebar-user-info" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <div id="sb-avatar" style="width:32px;height:32px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px">A</div>
+      <div>
+        <div id="sb-username" style="font-size:13px;font-weight:600;color:#fff">Admin</div>
+        <div id="sb-role" style="font-size:10px;color:var(--gray-400)">ຜູ້ດູແລລະບົບ</div>
+      </div>
+    </div>
+    <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center;color:var(--gray-300);border-color:rgba(255,255,255,0.2)" onclick="doLogout()">🚪 ອອກຈາກລະບົບ</button>
+    <div style="margin-top:8px;font-size:10px;color:var(--gray-600)">v1.0 · ລາວ PDR</div>
+  </div>
+</aside>
+
+<!-- Main -->
+<div class="main">
+  <!-- Mobile sidebar overlay -->
+  <div id="sidebar-overlay" onclick="closeSidebar()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99"></div>
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button id="hamburger-btn" class="btn btn-outline btn-sm" onclick="toggleSidebar()" style="display:none;padding:7px 10px;font-size:18px;line-height:1">☰</button>
+      <div class="topbar-title" id="page-title">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="month-selector">
+        📅
+        <select id="global-month" onchange="onMonthChange()">
+          <option value="1">ມັງກອນ</option>
+          <option value="2">ກຸມພາ</option>
+          <option value="3">ມີນາ</option>
+          <option value="4">ເມສາ</option>
+          <option value="5" selected>ພຶດສະພາ</option>
+          <option value="6">ມິຖຸນາ</option>
+          <option value="7">ກໍລະກົດ</option>
+          <option value="8">ສິງຫາ</option>
+          <option value="9">ກັນຍາ</option>
+          <option value="10">ຕຸລາ</option>
+          <option value="11">ພະຈິກ</option>
+          <option value="12">ທັນວາ</option>
+        </select>
+        <select id="global-year" onchange="onMonthChange()">
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-label">ພະນັກງານທັງໝົດ</div>
+          <div class="stat-value" id="dash-total-emp">0</div>
+          <div class="stat-sub">ຄົນ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💵</div>
+          <div class="stat-label">ຄ່າໃຊ້ຈ່າຍເງິນເດືອນ</div>
+          <div class="stat-value" id="dash-total-salary">0</div>
+          <div class="stat-sub">ກີບ / ເດືອນ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💸</div>
+          <div class="stat-label">ເບີກເງິນເດືອນນີ້</div>
+          <div class="stat-value" id="dash-total-advance">0</div>
+          <div class="stat-sub">ກີບ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-label">ຈຳນວນການເບີກ</div>
+          <div class="stat-value" id="dash-advance-count">0</div>
+          <div class="stat-sub">ລາຍການ</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div class="card">
+          <div class="card-header"><div class="card-title">ສະຖານະພະນັກງານ</div></div>
+          <div class="card-body" id="dash-dept-chart">
+            <div class="empty-state"><div class="empty-icon">📊</div><p>ຍັງບໍ່ມີຂໍ້ມູນ</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">ພະນັກງານລ່າສຸດ</div></div>
+          <div class="card-body" id="dash-recent-emp">
+            <div class="empty-state"><div class="empty-icon">👤</div><p>ຍັງບໍ່ມີພະນັກງານ</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPLOYEES -->
+    <div id="page-employees" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">ລາຍຊື່ພະນັກງານ</div>
+          <button class="btn btn-primary" onclick="openEmpModal()">➕ ເພີ່ມພະນັກງານ</button>
+        </div>
+        <div class="card-body">
+          <div class="search-bar">
+            <div class="search-input" style="flex:1">
+              <input type="text" id="emp-search" placeholder="ຄົ້ນຫາຊື່, ລະຫັດ, ພະແນກ..." oninput="renderEmployees()">
+            </div>
+            <select id="emp-filter-dept" onchange="renderEmployees()" style="width:160px;padding:9px 12px;border:1px solid var(--gray-300);border-radius:8px;">
+              <option value="">ທຸກພະແນກ</option>
+            </select>
+            <select id="emp-filter-status" onchange="renderEmployees()" style="width:140px;padding:9px 12px;border:1px solid var(--gray-300);border-radius:8px;">
+              <option value="">ທຸກສະຖານະ</option>
+              <option value="active">ກຳລັງເຮັດວຽກ</option>
+              <option value="inactive">ພັກງານ</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ລະຫັດ</th>
+                  <th>ຊື່-ນາມສະກຸນ</th>
+                  <th>ຕຳແໜ່ງ</th>
+                  <th>ພະແນກ</th>
+                  <th>ເງິນເດືອນພື້ນຖານ</th>
+                  <th>ສະຖານະ</th>
+                  <th>ຈັດການ</th>
+                </tr>
+              </thead>
+              <tbody id="emp-tbody"></tbody>
+            </table>
+            <div id="emp-empty" class="empty-state" style="display:none">
+              <div class="empty-icon">👥</div>
+              <h3>ຍັງບໍ່ມີຂໍ້ມູນພະນັກງານ</h3>
+              <p>ກົດ "ເພີ່ມພະນັກງານ" ເພື່ອເລີ່ມຕົ້ນ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYROLL CALCULATION -->
+    <div id="page-payroll" class="page">
+      <div style="display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start;">
+        <div class="card">
+          <div class="card-header"><div class="card-title">ເລືອກພະນັກງານ</div></div>
+          <div class="card-body" style="padding:12px">
+            <input type="text" id="payroll-search" placeholder="ຄົ້ນຫາ..." oninput="renderPayrollList()" style="margin-bottom:10px">
+            <div id="payroll-emp-list" style="max-height:400px;overflow-y:auto;"></div>
+          </div>
+        </div>
+        <div id="payroll-calc-area">
+          <div class="empty-state" style="background:#fff;border-radius:12px;border:1px solid var(--gray-200);padding:60px">
+            <div class="empty-icon">💵</div>
+            <h3>ເລືອກພະນັກງານ</h3>
+            <p>ເລືອກຊື່ຈາກລາຍການທາງຊ້າຍ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVANCE -->
+    <div id="page-advance" class="page">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+        <!-- Add Advance Form -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">💸 ເບີກເງິນລ່ວງໜ້າ</div></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>ພະນັກງານ</label>
+              <select id="adv-emp-select" onchange="updateAdvanceBalance()">
+                <option value="">-- ເລືອກພະນັກງານ --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ວັນທີ</label>
+              <input type="date" id="adv-date">
+            </div>
+            <div class="form-group">
+              <label>ຈຳນວນເງິນ (ກີບ)</label>
+              <input type="number" id="adv-amount" placeholder="0" min="0" oninput="updateAdvanceBalance()">
+            </div>
+            <div class="form-group">
+              <label>ໝາຍເຫດ</label>
+              <input type="text" id="adv-note" placeholder="ເຫດຜົນໃນການເບີກ...">
+            </div>
+            <!-- Balance Preview -->
+            <div id="adv-balance-box" style="display:none;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:10px;padding:14px;margin-bottom:16px">
+              <div style="font-size:12px;color:var(--gray-500);margin-bottom:8px;font-weight:600">ສະຫຼຸບຍອດເງິນ</div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--gray-200)">
+                <span>ເງິນເດືອນລວມ</span>
+                <span id="adv-b-gross" style="font-weight:600;color:var(--success)">0 ກີບ</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--gray-200)">
+                <span>ເບີກໄປແລ້ວເດືອນນີ້</span>
+                <span id="adv-b-used" style="font-weight:600;color:var(--danger)">0 ກີບ</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--gray-200)">
+                <span>ກຳລັງຈະເບີກ</span>
+                <span id="adv-b-new" style="font-weight:600;color:var(--warning)">0 ກີບ</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0;font-weight:700">
+                <span>ຍອດຄົງເຫຼືອ</span>
+                <span id="adv-b-remain" style="color:var(--primary)">0 ກີບ</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%" onclick="addAdvance()">💾 ບັນທຶກການເບີກເງິນ</button>
+          </div>
+        </div>
+        <!-- Employee Balance Summary -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">📊 ສະຫຼຸບການເບີກເງິນເດືອນນີ້</div></div>
+          <div class="card-body" id="adv-summary-list">
+            <div class="empty-state"><div class="empty-icon">📋</div><p>ຍັງບໍ່ມີຂໍ້ມູນ</p></div>
+          </div>
+        </div>
+      </div>
+      <!-- History Table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📜 ປະຫວັດການເບີກເງິນ</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="adv-filter-emp" onchange="renderAdvancePage()" style="padding:6px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px">
+              <option value="">👥 ທຸກຄົນ</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ວັນທີ</th>
+                  <th>ພະນັກງານ</th>
+                  <th>ພະແນກ</th>
+                  <th>ຈຳນວນ (ກີບ)</th>
+                  <th>ໝາຍເຫດ</th>
+                  <th>ຈັດການ</th>
+                </tr>
+              </thead>
+              <tbody id="adv-tbody"></tbody>
+            </table>
+            <div id="adv-empty" class="empty-state" style="display:none">
+              <div class="empty-icon">💸</div>
+              <h3>ຍັງບໍ່ມີການເບີກເງິນ</h3>
+              <p>ກົດ "ເບີກເງິນລ່ວງໜ້າ" ເພື່ອບັນທຶກ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div id="page-reports" class="page">
+      <div class="report-header">
+        <h2>📊 ລາຍງານເງິນເດືອນ</h2>
+        <p id="report-period-label">ເດືອນ ພຶດສະພາ 2026</p>
+      </div>
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-label">ພະນັກງານ</div><div class="stat-value" id="rpt-emp">0</div></div>
+        <div class="stat-card"><div class="stat-icon">💵</div><div class="stat-label">ລວມເງິນເດືອນ (ກ່ອນຫັກ)</div><div class="stat-value" id="rpt-gross">0</div></div>
+        <div class="stat-card"><div class="stat-icon">💸</div><div class="stat-label">ລວມເງິນສຸດທິ</div><div class="stat-value" id="rpt-net">0</div></div>
+        <div class="stat-card"><div class="stat-icon">💸</div><div class="stat-label">ລວມການເບີກເງິນ</div><div class="stat-value" id="rpt-deductions">0</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">ລາຍລະອຽດເງິນເດືອນ</div>
+          <button class="btn btn-outline btn-sm" onclick="printReport()">🖨️ ພິມລາຍງານ</button>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ລະຫັດ</th>
+                  <th>ຊື່ພະນັກງານ</th>
+                  <th>ພະແນກ</th>
+                  <th>ເງິນເດືອນພື້ນຖານ</th>
+                  <th>ໂອທີ/ໂບນັດ</th>
+                  <th>ລວມ (ກ່ອນຫັກ)</th>
+                  <th>ເບີກລ່ວງໜ້າ</th>
+                  <th>ຫັກອື່ນໆ</th>
+                  <th>ເງິນສຸດທິ</th>
+                </tr>
+              </thead>
+              <tbody id="report-tbody"></tbody>
+            </table>
+            <div id="report-empty" class="empty-state" style="display:none">
+              <div class="empty-icon">📄</div>
+              <h3>ຍັງບໍ່ມີຂໍ້ມູນ</h3>
+              <p>ກະລຸນາເພີ່ມຂໍ້ມູນພະນັກງານ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYSLIP -->
+    <div id="page-payslip" class="page">
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header"><div class="card-title">🖨️ ສ້າງໃບຈ່າຍເງິນ</div></div>
+        <div class="card-body">
+          <div style="display:flex;gap:12px;align-items:flex-end">
+            <div class="form-group" style="flex:1">
+              <label>ເລືອກພະນັກງານ</label>
+              <select id="payslip-emp-select" onchange="generatePayslip()">
+                <option value="">-- ເລືອກພະນັກງານ --</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="printPayslip()">🖨️ ພິມໃບຈ່າຍເງິນ</button>
+          </div>
+        </div>
+      </div>
+      <div id="payslip-preview">
+        <div class="empty-state" style="background:#fff;border-radius:12px;border:1px solid var(--gray-200);padding:60px">
+          <div class="empty-icon">🧾</div>
+          <h3>ເລືອກພະນັກງານ</h3>
+          <p>ເລືອກຊື່ພະນັກງານ ເພື່ອສ້າງໃບຈ່າຍເງິນ</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASHCHECK PAGE -->
+    <div id="page-cashcheck" class="page">
+
+      <!-- Controls -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input type="date" id="cc-filter-date" style="padding:8px 12px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px" onchange="renderCashCheckList()">
+          <select id="cc-filter-cashier" onchange="renderCashCheckList()" style="padding:8px 12px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px;min-width:160px">
+            <option value="">👥 ທຸກ Cashier</option>
+          </select>
+          <select id="cc-filter-status" onchange="renderCashCheckList()" style="padding:8px 12px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px">
+            <option value="">ທຸກສະຖານະ</option>
+            <option value="open">ເປີດຢູ່</option>
+            <option value="submitted">ສົ່ງແລ້ວ</option>
+            <option value="approved">ອະນຸມັດ</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('cc-filter-date').value='';document.getElementById('cc-filter-cashier').value='';document.getElementById('cc-filter-status').value='';renderCashCheckList()">🔄 ລ້າງ</button>
+        </div>
+        <button class="btn btn-primary" onclick="openCCModal()">➕ ເປີດຮອບໃໝ່</button>
+      </div>
+
+      <!-- Sessions List -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header"><div class="card-title">📋 ລາຍການຮອບເຊັກເງິນ</div></div>
+        <div class="card-body" style="padding:0">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ວັນທີ່</th>
+                  <th>Cashier</th>
+                  <th>ຮອບ</th>
+                  <th>ຍອດຂາຍ</th>
+                  <th>ໂອນ</th>
+                  <th>ໜີ້</th>
+                  <th>ສົ່ງຄືນ</th>
+                  <th>ໃຊ້ຈ່າຍ</th>
+                  <th>ຍອດສຸດທິ</th>
+                  <th>ສະຖານະ</th>
+                  <th>ຈັດການ</th>
+                </tr>
+              </thead>
+              <tbody id="cc-list-tbody"></tbody>
+            </table>
+            <div id="cc-list-empty" class="empty-state" style="display:none">
+              <div class="empty-icon">🧮</div>
+              <h3>ຍັງບໍ່ມີຮອບເຊັກເງິນ</h3>
+              <p>ກົດ "ເປີດຮອບໃໝ່" ເພື່ອເລີ່ມ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FX Rate Strip -->
+      <div id="cc-fx-strip" style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap"></div>
+
+      <!-- Detail Panel -->
+      <div id="cc-detail-panel" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div>
+            <div style="font-size:16px;font-weight:700" id="cc-detail-title">ລາຍລະອຽດຮອບ</div>
+            <div style="font-size:12px;color:var(--gray-500)" id="cc-detail-sub"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-success btn-sm" id="cc-submit-btn" onclick="submitCCSession()">📤 ສົ່ງຍອດ</button>
+            <button class="btn btn-primary btn-sm" id="cc-approve-btn" onclick="approveCCSessionFromDetail()" style="display:none;background:var(--success);border-color:var(--success)">✅ ຮັບຍອດ / ອານຸມັດ</button>
+            <button class="btn btn-outline btn-sm" onclick="openPrintModal('cashcheck')">🖨️ ພິມ</button>
+            <button class="btn btn-outline btn-sm" onclick="closeCCDetail()">✕ ປິດ</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start">
+          <div>
+            <!-- 0. ຍອດຂາຍລວມ (POS) -->
+            <div class="cc-section">
+              <div class="cc-section-head">
+                <div class="cc-sec-title">🧾 ຍອດຂາຍລວມ (ຈາກ POS)</div>
+                <div class="cc-sec-total" style="color:var(--primary)" id="cc-pos-display">0 ກີບ</div>
+              </div>
+              <div class="cc-section-body">
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                  <input type="number" id="cc-pos-total" placeholder="ໃສ່ຍອດຂາຍລວມຈາກ POS..." style="flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:14px;font-weight:700" oninput="updateCCSummary()">
+                  <select id="cc-pos-cur" class="cc-cur-sel" style="width:72px;padding:8px 4px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:12px;font-weight:700"><option value="LAK">🇱🇦 LAK</option><option value="USD">🇺🇸 USD</option><option value="THB">🇹🇭 THB</option><option value="CNY">🇨🇳 CNY</option></select>
+                  <span style="font-size:12px;color:var(--gray-500)" id="cc-pos-preview"></span>
+                </div>
+                <div id="cc-pos-verify" style="display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600"></div>
+              </div>
+            </div>
+
+            <!-- 1. ຍອດຂາຍເງິນສົດ -->
+            <div class="cc-section">
+              <div class="cc-section-head">
+                <div class="cc-sec-title">💵 ເງິນສົດ (ນັບໄດ້)</div>
+                <div class="cc-sec-total" style="color:var(--success)" id="cc-cash-display">0 ກີບ</div>
+              </div>
+              <div class="cc-section-body">
+                <div style="display:flex;gap:10px;align-items:center">
+                  <input type="number" id="cc-cash-sales" placeholder="ໃສ່ຍອດຂາຍເງິນສົດ..." style="flex:1;padding:9px 12px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:14px" oninput="updateCCSummary()">
+                  <select id="cc-cash-cur" class="cc-cur-sel" style="width:72px;padding:8px 4px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:12px;font-weight:700"><option value="LAK">🇱🇦 LAK</option><option value="USD">🇺🇸 USD</option><option value="THB">🇹🇭 THB</option><option value="CNY">🇨🇳 CNY</option></select>
+                  <span style="font-size:12px;color:var(--gray-500)" id="cc-cash-lak-preview"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. ລາຍການໂອນ -->
+            <div class="cc-section">
+              <div class="cc-section-head">
+                <div class="cc-sec-title">🏦 ລາຍການໂອນ</div>
+                <div class="cc-sec-total" style="color:var(--primary)" id="cc-transfer-total">0 ກີບ</div>
+              </div>
+              <div class="cc-section-body">
+                <div class="cc-line cc-line-3 cc-line-header">
+                  <span>ອ້າງອີງ / ລາຍລະອຽດ</span><span>ຈຳນວນ (ກີບ)</span><span></span>
+                </div>
+                <div id="cc-transfer-list"></div>
+                <div class="cc-add-row">
+                  <input type="text" id="cc-tr-ref" placeholder="ເລກໂອນ / ລາຍລະອຽດ" style="flex:1;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px">
+                  <select id="cc-tr-cur" class="cc-cur-sel" style="width:72px;padding:8px 4px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:12px;font-weight:700"><option value="LAK">🇱🇦 LAK</option><option value="USD">🇺🇸 USD</option><option value="THB">🇹🇭 THB</option><option value="CNY">🇨🇳 CNY</option></select>
+                  <input type="number" id="cc-tr-amt" placeholder="ຈຳນວນ" style="width:110px;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px" onkeydown="if(event.key==='Enter')addCCItem('transfer')">
+                  <button class="btn btn-primary btn-sm" onclick="addCCItem('transfer')">➕</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. ລູກຄ້າຕິດໜີ້ -->
+            <div class="cc-section">
+              <div class="cc-section-head">
+                <div class="cc-sec-title">📒 ລູກຄ້າຕິດໜີ້</div>
+                <div class="cc-sec-total" style="color:var(--warning)" id="cc-debt-total">0 ກີບ</div>
+              </div>
+              <div class="cc-section-body">
+                <div class="cc-line cc-line-header" style="grid-template-columns:1fr 1fr 140px 36px">
+                  <span>ຊື່ລູກຄ້າ</span><span>ໝາຍເຫດ</span><span>ຈຳນວນ (ກີບ)</span><span></span>
+                </div>
+                <div id="cc-debt-list"></div>
+                <div class="cc-add-row">
+                  <input type="text" id="cc-db-name" placeholder="ຊື່ລູກຄ້າ" style="flex:1;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px">
+                  <input type="text" id="cc-db-note" placeholder="ໝາຍເຫດ" style="flex:1;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px">
+                  <select id="cc-db-cur" class="cc-cur-sel" style="width:72px;padding:8px 4px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:12px;font-weight:700"><option value="LAK">🇱🇦 LAK</option><option value="USD">🇺🇸 USD</option><option value="THB">🇹🇭 THB</option><option value="CNY">🇨🇳 CNY</option></select>
+                  <input type="number" id="cc-db-amt" placeholder="ຈຳນວນ" style="width:100px;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px" onkeydown="if(event.key==='Enter')addCCItem('debt')">
+                  <button class="btn btn-warning btn-sm" style="background:var(--warning);color:#fff" onclick="addCCItem('debt')">➕</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. ສົ່ງເຄື່ອງຄືນ -->
+            <div class="cc-section">
+              <div class="cc-section-head">
+                <div class="cc-sec-title">↩️ ສົ່ງເຄື່ອງຄືນ</div>
+                <div class="cc-sec-total" style="color:var(--danger)" id="cc-return-total">0 ກີບ</div>
+              </div>
+              <div class="cc-section-body">
+                <div class="cc-line cc-line-header" style="grid-template-columns:1fr 1fr 140px 36px">
+                  <span>ຊື່ລູກຄ້າ</span><span>ລາຍການ</span><span>ຈຳນວນ (ກີບ)</span><span></span>
+                </div>
+                <div id="cc-return-list"></div>
+                <div class="cc-add-row">
+                  <input type="text" id="cc-rt-name" placeholder="ຊື່ລູກຄ້າ" style="flex:1;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px">
+                  <input type="text" id="cc-rt-note" placeholder="ລາຍການສົ່ງຄືນ" style="flex:1;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px">
+                  <select id="cc-rt-cur" class="cc-cur-sel" style="width:72px;padding:8px 4px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:12px;font-weight:700"><option value="LAK">🇱🇦 LAK</option><option value="USD">🇺🇸 USD</option><option value="THB">🇹🇭 THB</option><option value="CNY">🇨🇳 CNY</option></select>
+                  <input type="number" id="cc-rt-amt" placeholder="ຈຳນວນ" style="width:100px;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px" onkeydown="if(event.key==='Enter')addCCItem('return')">
+                  <button class="btn btn-danger btn-sm" onclick="addCCItem('return')">➕</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. ເອົາເງິນອອກ -->
+            <div class="cc-section">
+              <div class="cc-section-head">
+                <div class="cc-sec-title">💸 ເອົາເງິນອອກໃຊ້ຈ່າຍ</div>
+                <div class="cc-sec-total" style="color:var(--danger)" id="cc-exp-total">0 ກີບ</div>
+              </div>
+              <div class="cc-section-body">
+                <div class="cc-line cc-line-3 cc-line-header">
+                  <span>ລາຍລະອຽດ</span><span>ຈຳນວນ (ກີບ)</span><span></span>
+                </div>
+                <div id="cc-exp-list"></div>
+                <div class="cc-add-row">
+                  <input type="text" id="cc-ex-desc" placeholder="ລາຍລະອຽດ..." style="flex:1;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px">
+                  <select id="cc-ex-cur" class="cc-cur-sel" style="width:72px;padding:8px 4px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:12px;font-weight:700"><option value="LAK">🇱🇦 LAK</option><option value="USD">🇺🇸 USD</option><option value="THB">🇹🇭 THB</option><option value="CNY">🇨🇳 CNY</option></select>
+                  <input type="number" id="cc-ex-amt" placeholder="ຈຳນວນ" style="width:110px;padding:8px 10px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:13px" onkeydown="if(event.key==='Enter')addCCItem('expense')">
+                  <button class="btn btn-danger btn-sm" onclick="addCCItem('expense')">➕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Box -->
+          <div style="position:sticky;top:80px">
+            <div class="cc-summary-box">
+              <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:14px">📊 ສະຫຼຸບຍອດ</div>
+              <!-- ຍອດ POS -->
+              <div class="cc-sum-row"><span class="lbl">🧾 ຍອດ POS</span><span class="val" style="color:#93c5fd" id="s-pos">-</span></div>
+              <!-- ຍອດທີ່ເກັບໄດ້ -->
+              <div class="cc-sum-row"><span class="lbl">💵 ສົດ (ນັບ)</span><span class="val green" id="s-cash">0</span></div>
+              <div class="cc-sum-row"><span class="lbl">🏦 ໂອນ</span><span class="val green" id="s-transfer">0</span></div>
+              <div class="cc-sum-row"><span class="lbl">📒 ໜີ້</span><span class="val yellow" id="s-debt">0</span></div>
+              <div class="cc-sum-row" style="border-top:1px solid rgba(255,255,255,0.15);padding-top:8px;margin-top:4px">
+                <span class="lbl" style="font-weight:700">ລວມ (ນັບ)</span><span class="val green" style="font-size:15px" id="s-gross">0</span>
+              </div>
+              <!-- ຜົນຕ່າງ POS vs ນັບ -->
+              <div class="cc-sum-row" id="s-diff-row" style="display:none">
+                <span class="lbl">⚖️ ຜົນຕ່າງ POS</span><span id="s-diff" style="font-weight:700"></span>
+              </div>
+              <div style="margin:10px 0;border-top:1px dashed rgba(255,255,255,0.2)"></div>
+              <div class="cc-sum-row"><span class="lbl">↩️ ສົ່ງຄືນ</span><span class="val red" id="s-return">- 0</span></div>
+              <div class="cc-sum-row"><span class="lbl">💸 ໃຊ້ຈ່າຍ</span><span class="val red" id="s-exp">- 0</span></div>
+              <div class="cc-sum-row" style="border-top:1px solid rgba(255,255,255,0.15);padding-top:8px;margin-top:4px">
+                <span class="lbl" style="font-weight:700">ລວມຫັກ</span><span class="val red" style="font-size:15px" id="s-deduct">- 0</span>
+              </div>
+              <div class="cc-sum-row total-row"><span class="lbl">💰 ຍອດສຸດທິ</span><span class="val" id="s-net" style="font-size:20px;color:#34d399">0</span></div>
+              <!-- Currency Breakdown -->
+              <div id="s-currency-breakdown" style="margin-top:12px;border-top:1px dashed rgba(255,255,255,0.2);padding-top:10px;display:none">
+                <div style="font-size:10px;color:rgba(255,255,255,0.5);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">ສະຫຼຸບຕາມສະກຸນເງິນ</div>
+                <div id="s-cur-table"></div>
+              </div>
+            </div>
+            <!-- Print button -->
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn btn-outline btn-sm" style="flex:1;background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3)" onclick="openPrintModal('cashcheck')">🖨️ ພິມ / PDF</button>
+            </div>
+            <div style="margin-top:8px;background:var(--gray-100);border-radius:10px;padding:12px;font-size:12px;color:var(--gray-600)">
+              <strong>ໝາຍເຫດ:</strong>
+              <textarea id="cc-session-note" rows="2" placeholder="ໝາຍເຫດ..." style="width:100%;margin-top:6px;padding:8px;border:1px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:12px;resize:none" oninput="autoSaveCCSession()"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS PAGE -->
+    <div id="page-users" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👤 ຈັດການຜູ້ໃຊ້ງານ</div>
+          <button class="btn btn-primary" onclick="openUserModal()">➕ ເພີ່ມຜູ້ໃຊ້</button>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ຊື່ຜູ້ໃຊ້</th>
+                  <th>ຊື່-ນາມສະກຸນ</th>
+                  <th>ບົດບາດ</th>
+                  <th>ສິດເຂົ້າເຖິງ</th>
+                  <th>ສະຖານະ</th>
+                  <th>ຈັດການ</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div id="page-settings" class="page">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+
+        <!-- ຕຳແໜ່ງ -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏷️ ຈັດການຕຳແໜ່ງ</div>
+            <span class="badge badge-primary" id="pos-count-badge">0 ຕຳແໜ່ງ</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;gap:8px;margin-bottom:16px">
+              <input type="text" id="new-position-input" placeholder="ຊື່ຕຳແໜ່ງໃໝ່..." onkeydown="if(event.key==='Enter')addPositionFromSettings()">
+              <button class="btn btn-primary" onclick="addPositionFromSettings()">➕ ເພີ່ມ</button>
+            </div>
+            <div style="max-height:420px;overflow-y:auto">
+              <div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">ຕຳແໜ່ງທັງໝົດ</div>
+              <div id="pos-list-settings"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ພະແນກ -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏢 ຈັດການພະແນກ</div>
+            <span class="badge badge-primary" id="dept-count-badge">0 ພະແນກ</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;gap:8px;margin-bottom:16px">
+              <input type="text" id="new-dept-input" placeholder="ຊື່ພະແນກໃໝ່..." onkeydown="if(event.key==='Enter')addDeptFromSettings()">
+              <button class="btn btn-primary" onclick="addDeptFromSettings()">➕ ເພີ່ມ</button>
+            </div>
+            <div style="max-height:420px;overflow-y:auto">
+              <div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">ພະແນກທັງໝົດ</div>
+              <div id="dept-list-settings"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+        <!-- ອັດຕາແລກປ່ຽນ -->
+        <div class="card" style="grid-column:1/-1">
+          <div class="card-header">
+            <div class="card-title">💱 ອັດຕາແລກປ່ຽນ (ທຽບກັບ ກີບລາວ)</div>
+            <span style="font-size:12px;color:var(--gray-500)">ກຳນົດໂດຍ Admin · ອັບເດດໄດ້ທຸກເວລາ</span>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+              <div style="background:linear-gradient(135deg,#1a56db,#1e429f);border-radius:12px;padding:20px;color:#fff">
+                <div style="font-size:22px;margin-bottom:6px">🇺🇸</div>
+                <div style="font-size:13px;opacity:0.8;margin-bottom:8px">1 USD =</div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <input type="number" id="fx-usd" placeholder="20800" style="flex:1;padding:8px;border:none;border-radius:8px;font-size:15px;font-weight:700;font-family:inherit;background:rgba(255,255,255,0.15);color:#fff;text-align:center" oninput="previewFX('usd')">
+                  <span style="font-size:13px;opacity:0.8">ກີບ</span>
+                </div>
+                <div style="font-size:11px;opacity:0.6;margin-top:6px" id="fx-usd-preview"></div>
+              </div>
+              <div style="background:linear-gradient(135deg,#dc2626,#b91c1c);border-radius:12px;padding:20px;color:#fff">
+                <div style="font-size:22px;margin-bottom:6px">🇹🇭</div>
+                <div style="font-size:13px;opacity:0.8;margin-bottom:8px">1 THB =</div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <input type="number" id="fx-thb" placeholder="580" style="flex:1;padding:8px;border:none;border-radius:8px;font-size:15px;font-weight:700;font-family:inherit;background:rgba(255,255,255,0.15);color:#fff;text-align:center" oninput="previewFX('thb')">
+                  <span style="font-size:13px;opacity:0.8">ກີບ</span>
+                </div>
+                <div style="font-size:11px;opacity:0.6;margin-top:6px" id="fx-thb-preview"></div>
+              </div>
+              <div style="background:linear-gradient(135deg,#d97706,#b45309);border-radius:12px;padding:20px;color:#fff">
+                <div style="font-size:22px;margin-bottom:6px">🇨🇳</div>
+                <div style="font-size:13px;opacity:0.8;margin-bottom:8px">1 CNY =</div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <input type="number" id="fx-cny" placeholder="2900" style="flex:1;padding:8px;border:none;border-radius:8px;font-size:15px;font-weight:700;font-family:inherit;background:rgba(255,255,255,0.15);color:#fff;text-align:center" oninput="previewFX('cny')">
+                  <span style="font-size:13px;opacity:0.8">ກີບ</span>
+                </div>
+                <div style="font-size:11px;opacity:0.6;margin-top:6px" id="fx-cny-preview"></div>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:10px;align-items:center">
+              <button class="btn btn-primary" onclick="saveFXRates()">💾 ບັນທຶກອັດຕາແລກປ່ຽນ</button>
+              <span id="fx-save-msg" style="font-size:12px;color:var(--success);display:none">✅ ບັນທຶກສຳເລັດ!</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CASHFLOW PAGE -->
+    <div id="page-cashflow" class="page">
+      <!-- Summary Cards -->
+      <div class="cf-summary" id="cf-summary-cards">
+        <div class="cf-sum-card income">
+          <div class="cf-sum-label">📥 ລາຍຮັບທັງໝົດ</div>
+          <div class="cf-sum-value" id="cf-total-income">0</div>
+          <div class="cf-sum-count" id="cf-income-count">0 ລາຍການ</div>
+        </div>
+        <div class="cf-sum-card expense">
+          <div class="cf-sum-label">📤 ລາຍຈ່າຍທັງໝົດ</div>
+          <div class="cf-sum-value" id="cf-total-expense">0</div>
+          <div class="cf-sum-count" id="cf-expense-count">0 ລາຍການ</div>
+        </div>
+        <div class="cf-sum-card balance">
+          <div class="cf-sum-label">💰 ຍອດຄົງເຫຼືອ</div>
+          <div class="cf-sum-value" id="cf-balance">0</div>
+          <div class="cf-sum-count" id="cf-period-label">ທຸກຊ່ວງເວລາ</div>
+        </div>
+      </div>
+
+      <!-- Tabs + Add Button -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div class="cf-tabs" style="flex:1;max-width:500px">
+          <button class="cf-tab active" onclick="setCfTab('day',this)">ລາຍວັນ</button>
+          <button class="cf-tab" onclick="setCfTab('week',this)">ລາຍອາທິດ</button>
+          <button class="cf-tab" onclick="setCfTab('month',this)">ລາຍເດືອນ</button>
+          <button class="cf-tab" onclick="setCfTab('year',this)">ລາຍປີ</button>
+        </div>
+        <button class="btn btn-primary no-print" onclick="openCfModal()" style="margin-left:16px">➕ ເພີ່ມລາຍການ</button>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-body" style="padding:14px">
+          <div style="display:grid;grid-template-columns:1fr 160px 160px 160px 160px;gap:10px;align-items:end">
+            <div class="form-group" style="margin:0">
+              <label>🔍 ຄົ້ນຫາ</label>
+              <input type="text" id="cf-search" placeholder="ລາຍລະອຽດ, ໝວດໝູ່..." oninput="renderCashflow()">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>ປະເພດ</label>
+              <select id="cf-filter-type" onchange="renderCashflow()">
+                <option value="">ທັງໝົດ</option>
+                <option value="income">ລາຍຮັບ</option>
+                <option value="expense">ລາຍຈ່າຍ</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>ໝວດໝູ່</label>
+              <select id="cf-filter-cat" onchange="renderCashflow()">
+                <option value="">ທຸກໝວດ</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>ວັນທີ່ເລີ່ມ</label>
+              <input type="date" id="cf-date-from" onchange="renderCashflow()">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>ວັນທີ່ສິ້ນສຸດ</label>
+              <input type="date" id="cf-date-to" onchange="renderCashflow()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" id="cf-table-title">ລາຍການທັງໝົດ</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-outline btn-sm" onclick="clearCfFilters()">🔄 ລ້າງຕົວກອງ</button>
+            <button class="btn btn-outline btn-sm no-print" onclick="printReport()">🖨️ ພິມ</button>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ວັນທີ່</th>
+                  <th>ປະເພດ</th>
+                  <th>ໝວດໝູ່</th>
+                  <th>ລາຍລະອຽດ</th>
+                  <th>ຈຳນວນເງິນ (ກີບ)</th>
+                  <th>ໝາຍເຫດ</th>
+                  <th class="no-print">ຈັດການ</th>
+                </tr>
+              </thead>
+              <tbody id="cf-tbody"></tbody>
+            </table>
+            <div id="cf-empty" class="empty-state" style="display:none">
+              <div class="empty-icon">📊</div>
+              <h3>ຍັງບໍ່ມີລາຍການ</h3>
+              <p>ກົດ "ເພີ່ມລາຍການ" ເພື່ອເລີ່ມຕົ້ນ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .content -->
+</div><!-- end .main -->
+
+<!-- EMPLOYEE MODAL -->
+<div class="modal-overlay" id="emp-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="emp-modal-title">ເພີ່ມພະນັກງານໃໝ່</div>
+      <button class="modal-close" onclick="closeEmpModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="emp-id">
+      <div class="form-section">
+        <div class="form-section-title">ຂໍ້ມູນສ່ວນຕົວ</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ລະຫັດພະນັກງານ *</label>
+            <input type="text" id="emp-code" placeholder="EMP001">
+          </div>
+          <div class="form-group">
+            <label>ສະຖານະ</label>
+            <select id="emp-status">
+              <option value="active">ກຳລັງເຮັດວຽກ</option>
+              <option value="inactive">ພັກງານ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ຊື່ *</label>
+            <input type="text" id="emp-firstname" placeholder="ຊື່">
+          </div>
+          <div class="form-group">
+            <label>ນາມສະກຸນ *</label>
+            <input type="text" id="emp-lastname" placeholder="ນາມສະກຸນ">
+          </div>
+          <div class="form-group">
+            <label>ວັນເດືອນປີເກີດ</label>
+            <input type="date" id="emp-dob">
+          </div>
+          <div class="form-group">
+            <label>ເພດ</label>
+            <select id="emp-gender">
+              <option value="male">ຊາຍ</option>
+              <option value="female">ຍິງ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ເບີໂທ</label>
+            <input type="text" id="emp-phone" placeholder="020XXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label>ອີເມວ</label>
+            <input type="email" id="emp-email" placeholder="email@example.com">
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">ຂໍ້ມູນການເຮັດວຽກ</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ຕຳແໜ່ງ *</label>
+            <div style="display:flex;gap:6px">
+              <select id="emp-position" style="flex:1"></select>
+              <button type="button" class="btn btn-outline btn-sm" title="ເພີ່ມຕຳແໜ່ງໃໝ່" onclick="addNewPosition()" style="white-space:nowrap">➕</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ພະແນກ *</label>
+            <div style="display:flex;gap:6px">
+              <select id="emp-dept" style="flex:1"></select>
+              <button type="button" class="btn btn-outline btn-sm" title="ເພີ່ມພະແນກໃໝ່" onclick="addNewDept()" style="white-space:nowrap">➕</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ວັນທີ່ເລີ່ມວຽກ</label>
+            <input type="date" id="emp-startdate">
+          </div>
+          <div class="form-group">
+            <label>ປະເພດສັນຍາ</label>
+            <select id="emp-contract">
+              <option value="permanent">ຖາວອນ</option>
+              <option value="contract">ສັນຍາ</option>
+              <option value="parttime">ພາກສ່ວນ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">ຂໍ້ມູນເງິນເດືອນ</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ເງິນເດືອນພື້ນຖານ (ກີບ) *</label>
+            <input type="number" id="emp-base-salary" placeholder="5000000">
+          </div>
+          <div class="form-group">
+            <label>ຄ່າຕຳແໜ່ງ (ກີບ)</label>
+            <input type="number" id="emp-position-allow" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>ຄ່າເດີນທາງ (ກີບ)</label>
+            <input type="number" id="emp-transport-allow" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>ຄ່ານ້ຳ/ໄຟ (ກີບ)</label>
+            <input type="number" id="emp-utility-allow" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>ໂອທີ ເດືອນນີ້ (ກີບ)</label>
+            <input type="number" id="emp-ot" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>ໂບນັດ ເດືອນນີ້ (ກີບ)</label>
+            <input type="number" id="emp-bonus" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>ຄ່າຫັກອື່ນໆ (ກີບ)</label>
+            <input type="number" id="emp-other-deduct" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>ໝາຍເຫດ</label>
+            <input type="text" id="emp-note" placeholder="ໝາຍເຫດ">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeEmpModal()">ຍົກເລີກ</button>
+      <button class="btn btn-primary" onclick="saveEmployee()">💾 ບັນທຶກ</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT MODAL -->
+<div class="modal-overlay" id="print-modal">
+  <div class="modal" style="width:380px">
+    <div class="modal-header">
+      <div class="modal-title">🖨️ ພິມ / ນຳອອກ PDF</div>
+      <button class="modal-close" onclick="closePrintModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:16px">
+        <label>ເລືອກຂະໜາດກະດາດ</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+          <div id="print-opt-a4" onclick="selectPrintSize('a4')"
+               style="border:2px solid var(--primary);border-radius:10px;padding:14px;text-align:center;cursor:pointer;background:var(--primary-light)">
+            <div style="font-size:28px">📄</div>
+            <div style="font-weight:700;font-size:14px;margin-top:4px">A4</div>
+            <div style="font-size:11px;color:var(--gray-500)">210 × 297 mm</div>
+          </div>
+          <div id="print-opt-thermal" onclick="selectPrintSize('thermal')"
+               style="border:2px solid var(--gray-300);border-radius:10px;padding:14px;text-align:center;cursor:pointer;background:var(--gray-50)">
+            <div style="font-size:28px">🧾</div>
+            <div style="font-weight:700;font-size:14px;margin-top:4px">Thermal</div>
+            <div style="font-size:11px;color:var(--gray-500)">80 mm receipt</div>
+          </div>
+        </div>
+      </div>
+      <div id="print-preview-note" style="background:var(--primary-light);border-radius:8px;padding:10px;font-size:12px;color:var(--primary-dark)">
+        📄 ຂະໜາດ A4 ເໝາະສຳລັບ ລາຍງານ ຫຼື ພິມສ່ວນຕົວ
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closePrintModal()">ຍົກເລີກ</button>
+      <button class="btn btn-primary" onclick="executePrint()">🖨️ ພິມ / PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- CASHCHECK NEW SESSION MODAL -->
+<div class="modal-overlay" id="cc-modal">
+  <div class="modal" style="width:420px">
+    <div class="modal-header">
+      <div class="modal-title">🧮 ເປີດຮອບເຊັກເງິນໃໝ່</div>
+      <button class="modal-close" onclick="document.getElementById('cc-modal').classList.remove('show')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ວັນທີ່ *</label>
+          <input type="date" id="cc-new-date">
+        </div>
+        <div class="form-group">
+          <label>ຮອບ *</label>
+          <select id="cc-new-shift">
+            <option value="morning">🌅 ເຊົ້າ</option>
+            <option value="afternoon">☀️ ບ່າຍ</option>
+            <option value="evening">🌙 ແລງ</option>
+          </select>
+        </div>
+        <div class="form-group full" id="cc-cashier-row">
+          <label>Cashier *</label>
+          <select id="cc-new-cashier"></select>
+        </div>
+        <div class="form-group full" id="cc-staff-cashier-row" style="display:none">
+          <label>Cashier</label>
+          <div style="padding:9px 12px;background:var(--gray-100);border-radius:8px;font-size:13px;font-weight:600;color:var(--gray-700)" id="cc-staff-name-display"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('cc-modal').classList.remove('show')">ຍົກເລີກ</button>
+      <button class="btn btn-primary" onclick="createCCSession()">✅ ເປີດຮອບ</button>
+    </div>
+  </div>
+</div>
+
+<!-- USER MODAL -->
+<div class="modal-overlay" id="user-modal">
+  <div class="modal" style="width:540px">
+    <div class="modal-header">
+      <div class="modal-title" id="user-modal-title">ເພີ່ມຜູ້ໃຊ້ໃໝ່</div>
+      <button class="modal-close" onclick="closeUserModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="user-edit-id">
+      <div class="form-section">
+        <div class="form-section-title">ຂໍ້ມູນຜູ້ໃຊ້</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ຊື່ຜູ້ໃຊ້ (Username) *</label>
+            <input type="text" id="user-username" placeholder="username">
+          </div>
+          <div class="form-group">
+            <label>ລະຫັດຜ່ານ *</label>
+            <input type="password" id="user-password" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label>ຊື່-ນາມສະກຸນ *</label>
+            <input type="text" id="user-fullname" placeholder="ຊື່ ນາມສະກຸນ">
+          </div>
+          <div class="form-group">
+            <label>ບົດບາດ</label>
+            <select id="user-role" onchange="applyRolePreset()">
+              <option value="admin">👑 Admin (ທຸກສິດ)</option>
+              <option value="manager">🧑‍💼 Manager</option>
+              <option value="staff">👨‍💻 Staff</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ສະຖານະ</label>
+            <select id="user-active">
+              <option value="1">✅ ໃຊ້ງານ</option>
+              <option value="0">❌ ປິດໃຊ້ງານ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title" style="display:flex;align-items:center;justify-content:space-between">
+          <span>🔐 ສິດເຂົ້າເຖິງ (Permissions)</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-outline btn-sm" onclick="setAllPerms(true)">ເລືອກທັງໝົດ</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setAllPerms(false)">ຍົກເລີກທັງໝົດ</button>
+          </div>
+        </div>
+        <div class="perm-grid" style="margin-top:12px" id="perm-grid">
+          <label class="perm-item"><input type="checkbox" id="perm-dashboard"> 📊 Dashboard</label>
+          <label class="perm-item"><input type="checkbox" id="perm-employees"> 👥 ພະນັກງານ</label>
+          <label class="perm-item"><input type="checkbox" id="perm-payroll"> 💵 ຄຳນວນເງິນເດືອນ</label>
+          <label class="perm-item"><input type="checkbox" id="perm-advance"> 💸 ເບີກເງິນລ່ວງໜ້າ</label>
+          <label class="perm-item"><input type="checkbox" id="perm-cashflow"> 📈 ລາຍຮັບ-ລາຍຈ່າຍ</label>
+          <label class="perm-item"><input type="checkbox" id="perm-reports"> 📄 ລາຍງານ</label>
+          <label class="perm-item"><input type="checkbox" id="perm-payslip"> 🖨️ ໃບຈ່າຍເງິນ</label>
+          <label class="perm-item"><input type="checkbox" id="perm-settings"> ⚙️ ຕັ້ງຄ່າ</label>
+          <label class="perm-item"><input type="checkbox" id="perm-users"> 👤 ຜູ້ໃຊ້ງານ</label>
+          <label class="perm-item"><input type="checkbox" id="perm-cashcheck"> 🧮 ເຊັກເງິນ Cashier</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeUserModal()">ຍົກເລີກ</button>
+      <button class="btn btn-primary" onclick="saveUser()">💾 ບັນທຶກ</button>
+    </div>
+  </div>
+</div>
+
+<!-- CASHFLOW MODAL -->
+<div class="modal-overlay" id="cf-modal">
+  <div class="modal" style="width:480px">
+    <div class="modal-header">
+      <div class="modal-title" id="cf-modal-title">ເພີ່ມລາຍການ</div>
+      <button class="modal-close" onclick="closeCfModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cf-edit-id">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ວັນທີ່ *</label>
+          <input type="date" id="cf-date">
+        </div>
+        <div class="form-group">
+          <label>ປະເພດ *</label>
+          <select id="cf-type" onchange="updateCfCategories()">
+            <option value="income">📥 ລາຍຮັບ</option>
+            <option value="expense">📤 ລາຍຈ່າຍ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ໝວດໝູ່ *</label>
+          <select id="cf-category"></select>
+        </div>
+        <div class="form-group">
+          <label>ຈຳນວນເງິນ (ກີບ) *</label>
+          <input type="number" id="cf-amount" placeholder="100000">
+        </div>
+        <div class="form-group full">
+          <label>ລາຍລະອຽດ *</label>
+          <input type="text" id="cf-description" placeholder="ລາຍລະອຽດ...">
+        </div>
+        <div class="form-group full">
+          <label>ໝາຍເຫດ</label>
+          <input type="text" id="cf-note" placeholder="ໝາຍເຫດເພີ່ມເຕີມ (ຖ້າມີ)">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeCfModal()">ຍົກເລີກ</button>
+      <button class="btn btn-primary" onclick="saveCfTransaction()">💾 ບັນທຶກ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== AUTH & USERS =====
+const ALL_PERMS = ['dashboard','employees','payroll','advance','cashcheck','cashflow','reports','payslip','settings','users'];
+const ROLE_PRESETS = {
+  admin:   { dashboard:1,employees:1,payroll:1,advance:1,cashcheck:1,cashflow:1,reports:1,payslip:1,settings:1,users:1 },
+  manager: { dashboard:1,employees:1,payroll:1,advance:1,cashcheck:1,cashflow:1,reports:1,payslip:1,settings:0,users:0 },
+  staff:   { dashboard:1,employees:0,payroll:0,advance:0,cashcheck:1,cashflow:0,reports:0,payslip:0,settings:0,users:0 }
+};
+const ROLE_LABELS = { admin:'👑 Admin', manager:'🧑‍💼 Manager', staff:'👨‍💻 Staff' };
+
+let appUsers = [{ id:'u1', username:'admin', password:'123456', fullname:'Administrator', role:'admin', active:true, perms: {...ROLE_PRESETS.admin} }];
+
+let currentUser = null;
+
+function saveUsers() { apiSave('k2_users', appUsers); }
+
+async function doLogin() {
+  const u = document.getElementById('login-username').value.trim();
+  const p = document.getElementById('login-password').value;
+  const errEl = document.getElementById('login-error');
+  const errSpan = errEl.querySelector('span');
+  const btn   = document.getElementById('login-btn');
+  if (!u || !p) {
+    errEl.style.display='flex';
+    errSpan.textContent = '❌ ກະລຸນາໃສ່ຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານ';
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ ກຳລັງເຂົ້າລະບົບ...'; }
+  errEl.style.display = 'none';
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ username: u, password: p })
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      errEl.style.display = 'flex';
+      errSpan.textContent = '❌ ' + (data.error || 'ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ');
+      return;
+    }
+    const data = await res.json();
+    currentUser = data.user;
+    try { await loadAllData(); } catch(e2) { console.warn('loadAllData partial fail:', e2); }
+    errEl.style.display = 'none';
+    document.getElementById('login-overlay').style.display = 'none';
+    applyPermissionsToUI();
+    renderDashboard();
+    document.getElementById('login-username').value = '';
+    document.getElementById('login-password').value = '';
+    setServerStatus(true);
+  } catch(e) {
+    errEl.style.display = 'flex';
+    if (e.message && e.message.includes('fetch')) {
+      errSpan.textContent = '⚠️ ບໍ່ສາມາດເຊື່ອມຕໍ່ Server — ກວດໃຫ້ແນ່ໃຈວ່າໄດ້ Run start.bat ແລ້ວ ແລະ ໄປທີ່ http://localhost:3000';
+    } else {
+      errSpan.textContent = '❌ ເກີດຂໍ້ຜິດພາດ: ' + e.message;
+    }
+    console.error('Login error:', e);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🔐 ເຂົ້າໃຊ້ງານ'; }
+  }
+}
+
+async function doLogout() {
+  if (!confirm('ທ່ານຕ້ອງການອອກຈາກລະບົບບໍ່?')) return;
+  await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+  currentUser = null;
+  document.getElementById('login-overlay').style.display='flex';
+}
+
+function togglePwd() {
+  const inp = document.getElementById('login-password');
+  const eye = document.getElementById('pwd-eye');
+  if (inp.type==='password') { inp.type='text'; eye.textContent='🙈'; }
+  else { inp.type='password'; eye.textContent='👁️'; }
+}
+
+function hasPerm(page) {
+  if (!currentUser) return false;
+  const p = currentUser.perms || currentUser.permissions || {};
+  return !!p[page];
+}
+
+function applyPermissionsToUI() {
+  if (!currentUser) return;
+  // Update sidebar user info
+  document.getElementById('sb-avatar').textContent = (currentUser.fullname||currentUser.username)[0].toUpperCase();
+  document.getElementById('sb-username').textContent = currentUser.fullname || currentUser.username;
+  document.getElementById('sb-role').textContent = ROLE_LABELS[currentUser.role] || currentUser.role;
+  // Show/hide nav items based on perms
+  const navMap = {
+    'nav-dashboard': 'dashboard', 'nav-employees': 'employees',
+    'nav-payroll': 'payroll', 'nav-advance': 'advance', 'nav-cashflow': 'cashflow',
+    'nav-settings': 'settings', 'nav-reports': 'reports', 'nav-payslip': 'payslip',
+    'nav-users': 'users', 'nav-cashcheck': 'cashcheck'
+  };
+  Object.entries(navMap).forEach(([elId, perm]) => {
+    const el = document.getElementById(elId);
+    if (el) el.classList.toggle('hidden', !hasPerm(perm));
+  });
+}
+
+// ===== USER MANAGEMENT =====
+function renderUsersPage() {
+  const tbody = document.getElementById('users-tbody');
+  tbody.innerHTML = appUsers.map(u => {
+    const permCount = Object.values(u.perms).filter(Boolean).length;
+    const isMe = currentUser && u.id === currentUser.id;
+    return `<tr>
+      <td><strong>${u.username}</strong>${isMe?' <span class="badge badge-success" style="font-size:10px">ຕົວເຈົ້າ</span>':''}</td>
+      <td>${u.fullname}</td>
+      <td><span class="badge ${u.role==='admin'?'badge-danger':u.role==='manager'?'badge-warning':'badge-primary'}">${ROLE_LABELS[u.role]||u.role}</span></td>
+      <td><span class="badge badge-primary">${permCount}/${ALL_PERMS.length} ໜ້າ</span></td>
+      <td><span class="badge ${u.active?'badge-success':'badge-warning'}">${u.active?'ໃຊ້ງານ':'ປິດ'}</span></td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="openUserModal('${u.id}')">✏️</button>
+        ${!isMe?`<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">🗑️</button>`:''}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function openUserModal(id) {
+  document.getElementById('user-modal').classList.add('show');
+  if (id) {
+    const u = appUsers.find(x=>x.id===id);
+    document.getElementById('user-modal-title').textContent = 'ແກ້ໄຂຜູ້ໃຊ້';
+    document.getElementById('user-edit-id').value = u.id;
+    document.getElementById('user-username').value = u.username;
+    document.getElementById('user-password').value = u.password;
+    document.getElementById('user-fullname').value = u.fullname;
+    document.getElementById('user-role').value = u.role;
+    document.getElementById('user-active').value = u.active?'1':'0';
+    ALL_PERMS.forEach(p => { document.getElementById('perm-'+p).checked = !!u.perms[p]; });
+  } else {
+    document.getElementById('user-modal-title').textContent = 'ເພີ່ມຜູ້ໃຊ້ໃໝ່';
+    document.getElementById('user-edit-id').value = '';
+    document.getElementById('user-username').value = '';
+    document.getElementById('user-password').value = '';
+    document.getElementById('user-fullname').value = '';
+    document.getElementById('user-role').value = 'staff';
+    document.getElementById('user-active').value = '1';
+    applyRolePreset();
+  }
+}
+
+function closeUserModal() { document.getElementById('user-modal').classList.remove('show'); }
+
+function applyRolePreset() {
+  const role = document.getElementById('user-role').value;
+  const preset = ROLE_PRESETS[role] || {};
+  ALL_PERMS.forEach(p => { document.getElementById('perm-'+p).checked = !!preset[p]; });
+}
+
+function setAllPerms(val) { ALL_PERMS.forEach(p => { document.getElementById('perm-'+p).checked = val; }); }
+
+function saveUser() {
+  const username = document.getElementById('user-username').value.trim();
+  const password = document.getElementById('user-password').value;
+  const fullname = document.getElementById('user-fullname').value.trim();
+  if (!username||!password||!fullname) { alert('ກະລຸນາປ້ອນຂໍ້ມູນທີ່ຈຳເປັນ'); return; }
+  const editId = document.getElementById('user-edit-id').value;
+  const dupCheck = appUsers.find(x => x.username.toLowerCase()===username.toLowerCase() && x.id!==editId);
+  if (dupCheck) { alert('ຊື່ຜູ້ໃຊ້ "'+username+'" ມີຢູ່ແລ້ວ'); return; }
+  const perms = {};
+  ALL_PERMS.forEach(p => { perms[p] = document.getElementById('perm-'+p).checked ? 1 : 0; });
+  const id = editId || ('u'+Date.now());
+  const user = { id, username, password, fullname, role: document.getElementById('user-role').value, active: document.getElementById('user-active').value==='1', perms };
+  const idx = appUsers.findIndex(x=>x.id===id);
+  if (idx>=0) appUsers[idx]=user; else appUsers.push(user);
+  // Update session if editing self
+  if (currentUser && id===currentUser.id) { currentUser=user; applyPermissionsToUI(); }
+  saveUsers();
+  closeUserModal();
+  renderUsersPage();
+}
+
+function deleteUser(id) {
+  if (!confirm('ລຶບຜູ້ໃຊ້ນີ້ອອກ?')) return;
+  appUsers = appUsers.filter(x=>x.id!==id);
+  saveUsers();
+  renderUsersPage();
+}
+
+// ===== DATA STORE =====
+let employees = [];
+let advances = [];
+
+function saveData() {
+  apiSave('payroll_employees', employees);
+}
+
+function saveAdvances() {
+  apiSave('k2_advances', advances);
+}
+
+// ===== NAVIGATION =====
+const pageTitles = {
+  dashboard: 'Dashboard',
+  employees: 'ພະນັກງານ',
+  payroll: 'ຄຳນວນເງິນເດືອນ',
+  advance: 'ເບີກເງິນລ່ວງໜ້າ',
+  cashflow: 'ລາຍຮັບ-ລາຍຈ່າຍ',
+  settings: '⚙️ ຕັ້ງຄ່າລະບົບ',
+  users: '👤 ຜູ້ໃຊ້ງານ',
+  reports: 'ລາຍງານປະຈຳເດືອນ',
+  payslip: 'ສ້າງໃບຈ່າຍເງິນ',
+  cashcheck: '🧮 ເຊັກເງິນ Cashier'
+};
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick').includes("'" + name + "'")) n.classList.add('active');
+  });
+  document.getElementById('page-title').textContent = pageTitles[name] || name;
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'employees') renderEmployees();
+  if (name === 'payroll') renderPayrollList();
+  if (name === 'reports') renderReports();
+  if (name === 'payslip') renderPayslipSelect();
+  if (name === 'cashflow') renderCashflow();
+  if (name === 'settings') renderSettings();
+  if (name === 'users') renderUsersPage();
+  if (name === 'cashcheck') renderCashcheck();
+  if (name === 'advance') renderAdvancePage();
+}
+
+function onMonthChange() {
+  renderDashboard();
+  renderReports();
+  const m = getMonthNames()[parseInt(document.getElementById('global-month').value)-1];
+  const y = document.getElementById('global-year').value;
+  document.getElementById('report-period-label').textContent = 'ເດືອນ ' + m + ' ' + y;
+}
+
+function getMonthNames() {
+  return ['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
+}
+
+// ===== TAX CALCULATION =====
+function calcIncomeTax(taxable) {
+  if (taxable <= 1300000) return 0;
+  const brackets = [
+    [1300000, 5000000, 0.05],
+    [5000000, 10000000, 0.10],
+    [10000000, 20000000, 0.15],
+    [20000000, 40000000, 0.20],
+    [40000000, Infinity, 0.25]
+  ];
+  let tax = 0;
+  let prev = 1300000;
+  for (const [low, high, rate] of brackets) {
+    if (taxable <= low) break;
+    const upper = Math.min(taxable, high);
+    tax += (upper - low) * rate;
+    prev = high;
+  }
+  return Math.round(tax);
+}
+
+function calcPayroll(emp) {
+  const base          = parseFloat(emp.baseSalary)         || 0;
+  const posAllow      = parseFloat(emp.positionAllow)      || 0;
+  const transAllow    = parseFloat(emp.transportAllow)     || 0;
+  const utilAllow     = parseFloat(emp.utilityAllow)       || 0;
+  const ot            = parseFloat(emp.ot)                 || 0;
+  const bonus         = parseFloat(emp.bonus)              || 0;
+  const holidayPay    = parseFloat(emp.holidayPay)         || 0;
+  const diligenceAllow= parseFloat(emp.diligenceAllow)     || 0;
+  const specialAllow  = parseFloat(emp.specialAllow)       || 0;
+  const otherDeduct   = parseFloat(emp.otherDeduct)        || 0;
+  const errorDeduct   = parseFloat(emp.errorDeduct)        || 0;
+  const absentDays    = parseFloat(emp.absentDays)         || 0;
+  const absentDeductPerDay = parseFloat(emp.absentDeductPerDay) || 0;
+  const absentTotal   = Math.round(absentDays * absentDeductPerDay);
+
+  const grossIncome    = base + posAllow + transAllow + utilAllow + ot + bonus + holidayPay + diligenceAllow + specialAllow;
+  const totalDeductions= otherDeduct + errorDeduct + absentTotal;
+  const netPay         = grossIncome - totalDeductions;
+
+  return { base, posAllow, transAllow, utilAllow, ot, bonus, holidayPay, diligenceAllow, specialAllow,
+           grossIncome, totalDeductions, netPay, otherDeduct, errorDeduct, absentDays, absentDeductPerDay, absentTotal };
+}
+
+// ===== FORMAT =====
+function fmt(n) {
+  return Math.round(n).toLocaleString('lo-LA');
+}
+function fmtShort(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
+  if (n >= 1000) return (n/1000).toFixed(0) + 'K';
+  return n.toLocaleString();
+}
+
+// ===== DASHBOARD =====
+function renderDashboard() {
+  const active = employees.filter(e => e.status === 'active');
+  document.getElementById('dash-total-emp').textContent = active.length;
+
+  let totalSalary = 0;
+  const deptMap = {};
+  active.forEach(emp => {
+    const p = calcPayroll(emp);
+    totalSalary += p.grossIncome;
+    deptMap[emp.dept || 'ທົ່ວໄປ'] = (deptMap[emp.dept || 'ທົ່ວໄປ'] || 0) + 1;
+  });
+
+  // Advance stats for current month
+  const curMonth = document.getElementById('global-month') ? document.getElementById('global-month').value.padStart(2,'0') : String(new Date().getMonth()+1).padStart(2,'0');
+  const curYear  = document.getElementById('global-year')  ? document.getElementById('global-year').value  : String(new Date().getFullYear());
+  const curYM = curYear + '-' + curMonth;
+  const monthAdvances = advances.filter(a => (a.date||'').startsWith(curYM));
+  const totalAdvance = monthAdvances.reduce((s,a) => s + (parseFloat(a.amount)||0), 0);
+
+  document.getElementById('dash-total-salary').textContent = fmtShort(totalSalary);
+  document.getElementById('dash-total-advance').textContent = fmtShort(totalAdvance);
+  document.getElementById('dash-advance-count').textContent = monthAdvances.length;
+
+  // Dept chart
+  const chartEl = document.getElementById('dash-dept-chart');
+  if (active.length === 0) {
+    chartEl.innerHTML = '<div class="empty-state"><div class="empty-icon">📊</div><p>ຍັງບໍ່ມີຂໍ້ມູນ</p></div>';
+  } else {
+    const maxVal = Math.max(...Object.values(deptMap));
+    chartEl.innerHTML = Object.entries(deptMap).map(([dept, count]) => `
+      <div class="dept-bar">
+        <div class="dept-name">${dept}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(count/maxVal*100)}%"></div></div>
+        <div class="dept-val">${count} ຄົນ</div>
+      </div>
+    `).join('');
+  }
+
+  // Recent employees
+  const recentEl = document.getElementById('dash-recent-emp');
+  const recent = [...employees].reverse().slice(0, 5);
+  if (recent.length === 0) {
+    recentEl.innerHTML = '<div class="empty-state"><div class="empty-icon">👤</div><p>ຍັງບໍ່ມີພະນັກງານ</p></div>';
+  } else {
+    recentEl.innerHTML = recent.map(e => `
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--gray-100)">
+        <div style="width:36px;height:36px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary);font-size:14px">${(e.firstname||'?')[0]}</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13px">${e.firstname} ${e.lastname}</div>
+          <div style="font-size:11px;color:var(--gray-500)">${e.position || ''} · ${e.dept || ''}</div>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--primary)">${fmtShort(e.baseSalary||0)} ກີບ</div>
+      </div>
+    `).join('');
+  }
+}
+
+// ===== EMPLOYEES =====
+function renderEmployees() {
+  const search = (document.getElementById('emp-search').value || '').toLowerCase();
+  const filterDept = document.getElementById('emp-filter-dept').value;
+  const filterStatus = document.getElementById('emp-filter-status').value;
+
+  let filtered = employees.filter(e => {
+    const matchSearch = !search || `${e.firstname} ${e.lastname} ${e.code} ${e.dept}`.toLowerCase().includes(search);
+    const matchDept = !filterDept || e.dept === filterDept;
+    const matchStatus = !filterStatus || e.status === filterStatus;
+    return matchSearch && matchDept && matchStatus;
+  });
+
+  const tbody = document.getElementById('emp-tbody');
+  const empty = document.getElementById('emp-empty');
+
+  // Update dept filter — show all known depts (predefined + custom + used)
+  const usedDepts = [...new Set(employees.map(e => e.dept).filter(Boolean))];
+  const allKnownDepts = [...new Set([...getAllDepts(), ...usedDepts])];
+  const deptSelect = document.getElementById('emp-filter-dept');
+  const curDept = deptSelect.value;
+  deptSelect.innerHTML = '<option value="">ທຸກພະແນກ</option>' + allKnownDepts.map(d => `<option value="${d}" ${d===curDept?'selected':''}>${d}</option>`).join('');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = filtered.map(e => {
+    const p = calcPayroll(e);
+    return `<tr>
+      <td><span class="badge badge-primary">${e.code}</span></td>
+      <td><strong>${e.firstname} ${e.lastname}</strong></td>
+      <td>${e.position || '-'}</td>
+      <td>${e.dept || '-'}</td>
+      <td style="font-weight:600">${fmt(e.baseSalary || 0)} ກີບ</td>
+      <td><span class="badge ${e.status==='active'?'badge-success':'badge-warning'}">${e.status==='active'?'ກຳລັງເຮັດວຽກ':'ພັກງານ'}</span></td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="openEmpModal('${e.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteEmployee('${e.id}')">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ===== POSITION & DEPT LISTS =====
+const DEFAULT_POSITIONS = [
+  // ບໍລິຫານ
+  'ຜູ້ອຳນວຍການ','ຜູ້ຈັດການສາຂາ','ຮອງຜູ້ຈັດການ','ຜູ້ຊ່ວຍຜູ້ຈັດການ',
+  'ຫົວໜ້າພະແນກ','ຮອງຫົວໜ້າພະແນກ',
+  // ການເງິນ-ບັນຊີ
+  'ນັກບັນຊີ','ພະນັກງານການເງິນ','ແຄດເຊຍ (Cashier)','ຫົວໜ້າແຄດເຊຍ',
+  // ສາງ & ສິນຄ້າ
+  'ພະນັກງານສາງ','ພະນັກງານຮັບສິນຄ້າ','ພະນັກງານຈັດວາງສິນຄ້າ','ຫົວໜ້າສາງ',
+  // ຂາຍ & ບໍລິການ
+  'ພະນັກງານຂາຍ','ພະນັກງານຕ້ອນຮັບ','ພະນັກງານແນະນຳສິນຄ້າ',
+  // ອາຫານ & ເບເກີລີ
+  'ພະນັກງານເບເກີລີ','ພະນັກງານອາຫານສົດ','ພະນັກງານຕັດຊີ້ນ',
+  // ສະໜັບສະໜູນ
+  'ພະນັກງານ HR','ພະນັກງານ IT','ພະນັກງານການຕະຫຼາດ',
+  'ພະນັກງານຮັກສາຄວາມປອດໄພ','ພະນັກງານທຳຄວາມສະອາດ',
+  'ຄົນຂັບລົດສົ່ງສິນຄ້າ','ຊ່າງສ້ອມແປງ','ພະນັກງານທົ່ວໄປ'
+];
+const DEFAULT_DEPTS = [
+  'ຜູ້ບໍລິຫານ',
+  'ການເງິນ-ບັນຊີ',
+  'ຊັບພະຍາກອນມະນຸດ (HR)',
+  'ເຄົ້າເຕີຊຳລະ (Cashier)',
+  'ສາງສິນຄ້າ',
+  'ໝວດຜັກ-ໝາກໄມ້',
+  'ໝວດຊີ້ນ-ອາຫານສົດ',
+  'ໝວດເຄື່ອງດື່ມ',
+  'ໝວດເຄື່ອງໃຊ້ໃນເຮືອນ',
+  'ໝວດເຄື່ອງໄຟຟ້າ-ອີເລັກໂທຣນິກ',
+  'ເຄາຊ໌-ເບເກີລີ',
+  'ການຕະຫຼາດ',
+  'IT',
+  'ຮັກສາຄວາມປອດໄພ',
+  'ທຳຄວາມສະອາດ',
+  'ຂົນສົ່ງ-ຈັດສົ່ງ'
+];
+
+let customPositions = [];
+let customDepts = [];
+
+function getAllPositions() {
+  return [...DEFAULT_POSITIONS, ...customPositions.filter(p => !DEFAULT_POSITIONS.includes(p))];
+}
+function getAllDepts() {
+  return [...DEFAULT_DEPTS, ...customDepts.filter(d => !DEFAULT_DEPTS.includes(d))];
+}
+
+function populatePositionSelect(selectedVal) {
+  const sel = document.getElementById('emp-position');
+  const positions = getAllPositions();
+  sel.innerHTML = '<option value="">-- ເລືອກຕຳແໜ່ງ --</option>' +
+    positions.map(p => `<option value="${p}" ${p===selectedVal?'selected':''}>${p}</option>`).join('');
+}
+function populateDeptSelect(selectedVal) {
+  const sel = document.getElementById('emp-dept');
+  const depts = getAllDepts();
+  sel.innerHTML = '<option value="">-- ເລືອກພະແນກ --</option>' +
+    depts.map(d => `<option value="${d}" ${d===selectedVal?'selected':''}>${d}</option>`).join('');
+}
+
+function addNewPosition() {
+  const val = prompt('ປ້ອນຊື່ຕຳແໜ່ງໃໝ່:');
+  if (!val || !val.trim()) return;
+  const name = val.trim();
+  if (!getAllPositions().includes(name)) {
+    customPositions.push(name);
+    apiSave('k2_positions', customPositions);
+  }
+  populatePositionSelect(name);
+  document.getElementById('emp-position').value = name;
+}
+function addNewDept() {
+  const val = prompt('ປ້ອນຊື່ພະແນກໃໝ່:');
+  if (!val || !val.trim()) return;
+  const name = val.trim();
+  if (!getAllDepts().includes(name)) {
+    customDepts.push(name);
+    apiSave('k2_depts', customDepts);
+  }
+  populateDeptSelect(name);
+  document.getElementById('emp-dept').value = name;
+}
+
+// ===== EMPLOYEE MODAL =====
+function openEmpModal(id) {
+  const modal = document.getElementById('emp-modal');
+  modal.classList.add('show');
+  if (id) {
+    const emp = employees.find(e => e.id === id);
+    // Add saved position/dept to lists if not present
+    if (emp.position && !getAllPositions().includes(emp.position)) {
+      customPositions.push(emp.position);
+      apiSave('k2_positions', customPositions);
+    }
+    if (emp.dept && !getAllDepts().includes(emp.dept)) {
+      customDepts.push(emp.dept);
+      apiSave('k2_depts', customDepts);
+    }
+    populatePositionSelect(emp.position || '');
+    populateDeptSelect(emp.dept || '');
+    document.getElementById('emp-modal-title').textContent = 'ແກ້ໄຂຂໍ້ມູນພະນັກງານ';
+    document.getElementById('emp-id').value = emp.id;
+    document.getElementById('emp-code').value = emp.code || '';
+    document.getElementById('emp-firstname').value = emp.firstname || '';
+    document.getElementById('emp-lastname').value = emp.lastname || '';
+    document.getElementById('emp-dob').value = emp.dob || '';
+    document.getElementById('emp-gender').value = emp.gender || 'male';
+    document.getElementById('emp-phone').value = emp.phone || '';
+    document.getElementById('emp-email').value = emp.email || '';
+    document.getElementById('emp-position').value = emp.position || '';
+    document.getElementById('emp-dept').value = emp.dept || '';
+    document.getElementById('emp-startdate').value = emp.startdate || '';
+    document.getElementById('emp-contract').value = emp.contract || 'permanent';
+    document.getElementById('emp-status').value = emp.status || 'active';
+    document.getElementById('emp-base-salary').value = emp.baseSalary || '';
+    document.getElementById('emp-position-allow').value = emp.positionAllow || '';
+    document.getElementById('emp-transport-allow').value = emp.transportAllow || '';
+    document.getElementById('emp-utility-allow').value = emp.utilityAllow || '';
+    document.getElementById('emp-ot').value = emp.ot || '';
+    document.getElementById('emp-bonus').value = emp.bonus || '';
+    document.getElementById('emp-other-deduct').value = emp.otherDeduct || '';
+    document.getElementById('emp-note').value = emp.note || '';
+  } else {
+    document.getElementById('emp-modal-title').textContent = 'ເພີ່ມພະນັກງານໃໝ່';
+    document.getElementById('emp-id').value = '';
+    populatePositionSelect('');
+    populateDeptSelect('');
+    document.querySelectorAll('#emp-modal input, #emp-modal select').forEach(el => {
+      if (el.type === 'select') return;
+      if (el.id === 'emp-status') el.value = 'active';
+      else if (el.id === 'emp-gender') el.value = 'male';
+      else if (el.id === 'emp-contract') el.value = 'permanent';
+      else el.value = '';
+    });
+    // Auto generate code
+    const next = employees.length + 1;
+    document.getElementById('emp-code').value = 'EMP' + String(next).padStart(3, '0');
+  }
+}
+
+function closeEmpModal() {
+  document.getElementById('emp-modal').classList.remove('show');
+}
+
+function saveEmployee() {
+  const firstname = document.getElementById('emp-firstname').value.trim();
+  const lastname = document.getElementById('emp-lastname').value.trim();
+  const code = document.getElementById('emp-code').value.trim();
+  const baseSalary = document.getElementById('emp-base-salary').value;
+
+  if (!firstname || !lastname || !code || !baseSalary) {
+    alert('ກະລຸນາປ້ອນຂໍ້ມູນທີ່ຈຳເປັນ (*)');
+    return;
+  }
+
+  const id = document.getElementById('emp-id').value || Date.now().toString();
+  const emp = {
+    id, code, firstname, lastname,
+    dob: document.getElementById('emp-dob').value,
+    gender: document.getElementById('emp-gender').value,
+    phone: document.getElementById('emp-phone').value,
+    email: document.getElementById('emp-email').value,
+    position: document.getElementById('emp-position').value,
+    dept: document.getElementById('emp-dept').value,
+    startdate: document.getElementById('emp-startdate').value,
+    contract: document.getElementById('emp-contract').value,
+    status: document.getElementById('emp-status').value,
+    baseSalary: parseFloat(baseSalary) || 0,
+    positionAllow: parseFloat(document.getElementById('emp-position-allow').value) || 0,
+    transportAllow: parseFloat(document.getElementById('emp-transport-allow').value) || 0,
+    utilityAllow: parseFloat(document.getElementById('emp-utility-allow').value) || 0,
+    ot: parseFloat(document.getElementById('emp-ot').value) || 0,
+    bonus: parseFloat(document.getElementById('emp-bonus').value) || 0,
+    otherDeduct: parseFloat(document.getElementById('emp-other-deduct').value) || 0,
+    note: document.getElementById('emp-note').value,
+  };
+
+  const idx = employees.findIndex(e => e.id === id);
+  if (idx >= 0) employees[idx] = emp;
+  else employees.push(emp);
+
+  saveData();
+  closeEmpModal();
+  renderEmployees();
+  renderDashboard();
+}
+
+function deleteEmployee(id) {
+  if (!confirm('ທ່ານແນ່ໃຈບໍ່ທີ່ຈະລຶບພະນັກງານນີ້?')) return;
+  employees = employees.filter(e => e.id !== id);
+  saveData();
+  renderEmployees();
+  renderDashboard();
+}
+
+// ===== PAYROLL =====
+function renderPayrollList() {
+  const search = (document.getElementById('payroll-search').value || '').toLowerCase();
+  const list = document.getElementById('payroll-emp-list');
+  const filtered = employees.filter(e =>
+    !search || `${e.firstname} ${e.lastname}`.toLowerCase().includes(search)
+  );
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty-state" style="padding:20px"><p>ບໍ່ພົບ</p></div>';
+    return;
+  }
+  list.innerHTML = filtered.map(e => `
+    <div onclick="showPayrollCalc('${e.id}')" style="padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:10px;margin-bottom:4px;border:1px solid var(--gray-200);transition:all 0.15s" onmouseover="this.style.background='var(--primary-light)'" onmouseout="this.style.background=''">
+      <div style="width:32px;height:32px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary);font-size:13px">${(e.firstname||'?')[0]}</div>
+      <div>
+        <div style="font-weight:600;font-size:13px">${e.firstname} ${e.lastname}</div>
+        <div style="font-size:11px;color:var(--gray-500)">${e.code} · ${e.dept||'-'}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showPayrollCalc(id) {
+  const emp = employees.find(e => e.id === id);
+  if (!emp) return;
+  const dailyRate = Math.round((parseFloat(emp.baseSalary)||0) / 26);
+  const area = document.getElementById('payroll-calc-area');
+  const curEmpId = id;
+
+  area.innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${emp.firstname} ${emp.lastname}</div>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:2px">${emp.code} · ${emp.position||''} · ${emp.dept||''}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-success btn-sm" onclick="quickAdvance('${curEmpId}')">💸 ເບີກເງິນ</button>
+          <button class="btn btn-outline btn-sm" onclick="openEmpModal('${curEmpId}')">✏️ ແກ້ໄຂ</button>
+          <button class="btn btn-outline btn-sm" onclick="openPrintModal('payroll','${curEmpId}')">🖨️ ພິມ</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="calc-section">
+
+          <!-- ====== ລາຍຮັບ ====== -->
+          <div>
+            <div class="calc-box">
+              <div class="calc-box-title">📥 ລາຍຮັບ</div>
+              <div class="calc-row"><span class="label">ເງິນເດືອນພື້ນຖານ</span><span class="value green">+${fmt(emp.baseSalary||0)} ກີບ</span></div>
+              ${(emp.positionAllow>0) ? `<div class="calc-row"><span class="label">ຄ່າຕຳແໜ່ງ</span><span class="value green">+${fmt(emp.positionAllow)}</span></div>` : ''}
+              ${(emp.transportAllow>0) ? `<div class="calc-row"><span class="label">ຄ່າເດີນທາງ</span><span class="value green">+${fmt(emp.transportAllow)}</span></div>` : ''}
+              ${(emp.utilityAllow>0) ? `<div class="calc-row"><span class="label">ຄ່ານ້ຳ/ໄຟ</span><span class="value green">+${fmt(emp.utilityAllow)}</span></div>` : ''}
+              <div style="height:6px"></div>
+              <div style="font-size:11px;color:var(--gray-400);margin-bottom:4px;font-weight:600">📝 ປ້ອນປະຈຳເດືອນ</div>
+              <div class="calc-input-row">
+                <span class="label">💪 ໂອທີ (OT)</span>
+                <input type="number" id="pc-ot" value="${emp.ot||0}" min="0" oninput="updatePayrollCalc('${curEmpId}')">
+              </div>
+              <div class="calc-input-row">
+                <span class="label">📅 ເງິນວັນທິດ</span>
+                <input type="number" id="pc-holiday" value="${emp.holidayPay||0}" min="0" oninput="updatePayrollCalc('${curEmpId}')">
+              </div>
+              <div class="calc-input-row">
+                <span class="label">🎁 ໂບນັດ</span>
+                <input type="number" id="pc-bonus" value="${emp.bonus||0}" min="0" oninput="updatePayrollCalc('${curEmpId}')">
+              </div>
+              <div class="calc-input-row">
+                <span class="label">⭐ ເງິນຂະຫຍັນ</span>
+                <input type="number" id="pc-diligence" value="${emp.diligenceAllow||0}" min="0" oninput="updatePayrollCalc('${curEmpId}')">
+              </div>
+              <div class="calc-input-row">
+                <span class="label">💎 ເງິນພະເສດ</span>
+                <input type="number" id="pc-special" value="${emp.specialAllow||0}" min="0" oninput="updatePayrollCalc('${curEmpId}')">
+              </div>
+              <div class="calc-row total"><span class="label">ລວມລາຍຮັບ</span><span class="value green" id="pc-total-income">0</span></div>
+            </div>
+          </div>
+
+          <!-- ====== ການຫັກ + NET PAY ====== -->
+          <div>
+            <div class="calc-box">
+              <div class="calc-box-title">📤 ການຫັກ</div>
+
+              <!-- ຂາດວຽກ group -->
+              <div class="calc-absent-group">
+                <div style="font-size:11px;color:var(--danger);font-weight:600;margin-bottom:6px">🗓️ ຂາດວຽກ</div>
+                <div class="calc-input-row">
+                  <span class="label">ຈຳນວນວັນຂາດ</span>
+                  <input type="number" id="pc-absent-days" value="${emp.absentDays||0}" min="0" step="0.5" oninput="updatePayrollCalc('${curEmpId}')">
+                </div>
+                <div class="calc-input-row">
+                  <span class="label">ຕັດ/ວັນ (ກີບ)</span>
+                  <input type="number" id="pc-absent-rate" value="${emp.absentDeductPerDay||dailyRate}" min="0" oninput="updatePayrollCalc('${curEmpId}')">
+                </div>
+                <div class="calc-row" style="border:none;padding-top:4px">
+                  <span class="label" style="color:var(--gray-500)">→ ຕັດຂາດວຽກ</span>
+                  <span class="value red" id="pc-absent-total">0 ກີບ</span>
+                </div>
+              </div>
+
+              <div class="calc-input-row">
+                <span class="label">⚠️ ຕັດ (ຜິດພາດ)</span>
+                <input type="number" id="pc-error-deduct" value="${emp.errorDeduct||0}" min="0" oninput="updatePayrollCalc('${curEmpId}')">
+              </div>
+              <div class="calc-input-row">
+                <span class="label">🔖 ຫັກອື່ນໆ</span>
+                <input type="number" id="pc-other-deduct" value="${emp.otherDeduct||0}" min="0" oninput="updatePayrollCalc('${curEmpId}')">
+              </div>
+              <div class="calc-row" id="pc-advance-row" style="display:none">
+                <span class="label" style="color:var(--warning);font-weight:600">💸 ເບີກລ່ວງໜ້າ</span>
+                <span class="value red" id="pc-advance-total">0 ກີບ</span>
+              </div>
+              <div class="calc-row total"><span class="label">ລວມການຫັກ</span><span class="value red" id="pc-total-deduct">0 ກີບ</span></div>
+            </div>
+
+            <!-- NET PAY -->
+            <div id="pc-net-box" style="background:linear-gradient(135deg,var(--success),#057a55);border-radius:10px;padding:20px;margin-top:12px;color:#fff;text-align:center;transition:background .3s">
+              <div style="font-size:12px;opacity:0.8;margin-bottom:4px">💵 ເງິນສຸດທິ (NET PAY)</div>
+              <div style="font-size:28px;font-weight:800" id="pc-net-pay">0</div>
+              <div style="font-size:12px;opacity:0.8;margin-top:4px">ກີບ</div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+              <button class="btn btn-primary" style="flex:2" onclick="savePayrollCalc('${curEmpId}')">💾 ບັນທຶກ</button>
+              <button class="btn btn-success" style="flex:2" onclick="quickAdvance('${curEmpId}')">💸 ເບີກເງິນ</button>
+              <button class="btn btn-outline" style="flex:1" onclick="showPayrollCalc('${curEmpId}')">🔄</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  updatePayrollCalc(curEmpId);
+}
+
+function updatePayrollCalc(empId) {
+  const emp = employees.find(e => e.id === empId);
+  if (!emp) return;
+
+  const base       = parseFloat(emp.baseSalary)     || 0;
+  const posAllow   = parseFloat(emp.positionAllow)  || 0;
+  const transAllow = parseFloat(emp.transportAllow) || 0;
+  const utilAllow  = parseFloat(emp.utilityAllow)   || 0;
+
+  const get = id => parseFloat(document.getElementById(id)?.value) || 0;
+
+  const ot         = get('pc-ot');
+  const holiday    = get('pc-holiday');
+  const bonus      = get('pc-bonus');
+  const diligence  = get('pc-diligence');
+  const special    = get('pc-special');
+
+  const grossIncome = base + posAllow + transAllow + utilAllow + ot + holiday + bonus + diligence + special;
+
+  const absentDays  = get('pc-absent-days');
+  const absentRate  = get('pc-absent-rate');
+  const absentTotal = Math.round(absentDays * absentRate);
+  const errorDeduct = get('pc-error-deduct');
+  const otherDeduct = get('pc-other-deduct');
+
+  // Advance deductions this month
+  const curMonth = document.getElementById('global-month') ? document.getElementById('global-month').value.padStart(2,'0') : String(new Date().getMonth()+1).padStart(2,'0');
+  const curYear  = document.getElementById('global-year')  ? document.getElementById('global-year').value  : String(new Date().getFullYear());
+  const curYM = curYear + '-' + curMonth;
+  const advanceTotal = advances.filter(a => a.empId === empId && (a.date||'').startsWith(curYM))
+                                .reduce((s,a) => s + (parseFloat(a.amount)||0), 0);
+
+  const advRow = document.getElementById('pc-advance-row');
+  if (advRow) advRow.style.display = advanceTotal > 0 ? '' : 'none';
+
+  const totalDeductions = absentTotal + errorDeduct + otherDeduct + advanceTotal;
+  const netPay = grossIncome - totalDeductions;
+
+  const set = (id, text) => { const el = document.getElementById(id); if(el) el.textContent = text; };
+  set('pc-total-income',  fmt(grossIncome)  + ' ກີບ');
+  set('pc-absent-total',  (absentTotal > 0 ? '-' : '') + fmt(absentTotal) + ' ກີບ');
+  set('pc-advance-total', '-' + fmt(advanceTotal) + ' ກີບ');
+  set('pc-total-deduct',  fmt(totalDeductions) + ' ກີບ');
+  set('pc-net-pay', fmt(netPay));
+
+  const box = document.getElementById('pc-net-box');
+  if (box) {
+    box.style.background = netPay < 0
+      ? 'linear-gradient(135deg,#dc2626,#991b1b)'
+      : 'linear-gradient(135deg,var(--success),#057a55)';
+  }
+}
+
+function savePayrollCalc(empId) {
+  const emp = employees.find(e => e.id === empId);
+  if (!emp) return;
+  const get = id => parseFloat(document.getElementById(id)?.value) || 0;
+  emp.ot                = get('pc-ot');
+  emp.holidayPay        = get('pc-holiday');
+  emp.bonus             = get('pc-bonus');
+  emp.diligenceAllow    = get('pc-diligence');
+  emp.specialAllow      = get('pc-special');
+  emp.absentDays        = get('pc-absent-days');
+  emp.absentDeductPerDay= get('pc-absent-rate');
+  emp.errorDeduct       = get('pc-error-deduct');
+  emp.otherDeduct       = get('pc-other-deduct');
+  saveData();
+  alert('✅ ບັນທຶກຂໍ້ມູນ ' + emp.firstname + ' ' + emp.lastname + ' ສຳເລັດ!');
+}
+
+function quickAdvance(empId) {
+  showPage('advance');
+  setTimeout(() => {
+    renderAdvancePage();
+    const sel = document.getElementById('adv-emp-select');
+    if (sel) {
+      sel.value = empId;
+      updateAdvanceBalance();
+    }
+  }, 50);
+}
+
+// ===== SALARY ADVANCE =====
+function renderAdvancePage() {
+  // Populate employee selectors
+  const sel = document.getElementById('adv-emp-select');
+  const filterSel = document.getElementById('adv-filter-emp');
+  if (sel) {
+    sel.innerHTML = '<option value="">-- ເລືອກພະນັກງານ --</option>' +
+      employees.filter(e=>e.status==='active').map(e =>
+        `<option value="${e.id}">${e.firstname} ${e.lastname} (${e.code})</option>`
+      ).join('');
+  }
+  if (filterSel) {
+    const prev = filterSel.value;
+    filterSel.innerHTML = '<option value="">👥 ທຸກຄົນ</option>' +
+      employees.map(e => `<option value="${e.id}" ${e.id===prev?'selected':''}>${e.firstname} ${e.lastname}</option>`).join('');
+  }
+
+  // Set today as default date
+  const dateEl = document.getElementById('adv-date');
+  if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().split('T')[0];
+
+  renderAdvanceTable();
+  renderAdvanceSummary();
+}
+
+function renderAdvanceTable() {
+  const filterEmp = document.getElementById('adv-filter-emp') ? document.getElementById('adv-filter-emp').value : '';
+  let filtered = advances.slice().reverse();
+  if (filterEmp) filtered = filtered.filter(a => a.empId === filterEmp);
+
+  const tbody = document.getElementById('adv-tbody');
+  const empty = document.getElementById('adv-empty');
+  if (!tbody) return;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    if (empty) empty.style.display = '';
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+
+  tbody.innerHTML = filtered.map(a => {
+    const emp = employees.find(e => e.id === a.empId);
+    const empName = emp ? `${emp.firstname} ${emp.lastname}` : 'ບໍ່ພົບ';
+    const dept = emp ? (emp.dept || '-') : '-';
+    return `<tr>
+      <td>${a.date || '-'}</td>
+      <td><strong>${empName}</strong></td>
+      <td>${dept}</td>
+      <td style="font-weight:600;color:var(--warning)">${fmt(a.amount)} ກີບ</td>
+      <td>${a.note || '-'}</td>
+      <td>
+        <button class="btn btn-danger btn-sm" onclick="deleteAdvance('${a.id}')">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function renderAdvanceSummary() {
+  const curMonth = document.getElementById('global-month') ? document.getElementById('global-month').value.padStart(2,'0') : String(new Date().getMonth()+1).padStart(2,'0');
+  const curYear  = document.getElementById('global-year')  ? document.getElementById('global-year').value  : String(new Date().getFullYear());
+  const curYM = curYear + '-' + curMonth;
+
+  const summaryEl = document.getElementById('adv-summary-list');
+  if (!summaryEl) return;
+
+  const active = employees.filter(e => e.status === 'active');
+  const withAdvances = active.map(e => {
+    const empAdv = advances.filter(a => a.empId === e.id && (a.date||'').startsWith(curYM));
+    const total = empAdv.reduce((s,a) => s + (parseFloat(a.amount)||0), 0);
+    return { emp: e, total, count: empAdv.length };
+  }).filter(x => x.total > 0).sort((a,b) => b.total - a.total);
+
+  if (withAdvances.length === 0) {
+    summaryEl.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div><p>ເດືອນນີ້ຍັງບໍ່ມີການເບີກເງິນ</p></div>';
+    return;
+  }
+
+  summaryEl.innerHTML = withAdvances.map(x => {
+    const p = calcPayroll(x.emp);
+    const pct = p.grossIncome > 0 ? Math.min(100, Math.round(x.total / p.grossIncome * 100)) : 0;
+    const remaining = p.grossIncome - x.total;
+    return `<div style="padding:10px 0;border-bottom:1px solid var(--gray-100)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div style="font-weight:600;font-size:13px">${x.emp.firstname} ${x.emp.lastname}</div>
+        <span class="badge badge-warning">${x.count} ຄັ້ງ</span>
+      </div>
+      <div style="background:var(--gray-100);border-radius:999px;height:6px;margin:6px 0">
+        <div style="background:var(--warning);width:${pct}%;height:6px;border-radius:999px;transition:width .3s"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray-500)">
+        <span>ເບີກ: <strong style="color:var(--warning)">${fmt(x.total)} ກີບ</strong></span>
+        <span>ຄົງເຫຼືອ: <strong style="color:${remaining>=0?'var(--success)':'var(--danger)'}">${fmt(remaining)} ກີບ</strong></span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateAdvanceBalance() {
+  const empId = document.getElementById('adv-emp-select') ? document.getElementById('adv-emp-select').value : '';
+  const amount = parseFloat(document.getElementById('adv-amount') ? document.getElementById('adv-amount').value : 0) || 0;
+  const box = document.getElementById('adv-balance-box');
+  if (!box) return;
+
+  if (!empId) { box.style.display = 'none'; return; }
+
+  const emp = employees.find(e => e.id === empId);
+  if (!emp) { box.style.display = 'none'; return; }
+
+  const p = calcPayroll(emp);
+  const gross = p.grossIncome;
+
+  // Get advances already recorded this month
+  const dateVal = document.getElementById('adv-date') ? document.getElementById('adv-date').value : '';
+  const ym = dateVal ? dateVal.substring(0,7) : (new Date().toISOString().substring(0,7));
+  const usedAdv = advances.filter(a => a.empId === empId && (a.date||'').startsWith(ym));
+  const usedTotal = usedAdv.reduce((s,a) => s + (parseFloat(a.amount)||0), 0);
+  const remaining = gross - usedTotal - amount;
+
+  box.style.display = 'block';
+  document.getElementById('adv-b-gross').textContent = fmt(gross) + ' ກີບ';
+  document.getElementById('adv-b-used').textContent = fmt(usedTotal) + ' ກີບ';
+  document.getElementById('adv-b-new').textContent = fmt(amount) + ' ກີບ';
+  const remEl = document.getElementById('adv-b-remain');
+  remEl.textContent = fmt(remaining) + ' ກີບ';
+  remEl.style.color = remaining >= 0 ? 'var(--success)' : 'var(--danger)';
+}
+
+function addAdvance() {
+  const empId  = document.getElementById('adv-emp-select').value;
+  const date   = document.getElementById('adv-date').value;
+  const amount = parseFloat(document.getElementById('adv-amount').value) || 0;
+  const note   = document.getElementById('adv-note').value.trim();
+
+  if (!empId)  { alert('ກະລຸນາເລືອກພະນັກງານ'); return; }
+  if (!date)   { alert('ກະລຸນາເລືອກວັນທີ'); return; }
+  if (amount <= 0) { alert('ກະລຸນາໃສ່ຈຳນວນເງິນທີ່ຖືກຕ້ອງ'); return; }
+
+  const emp = employees.find(e => e.id === empId);
+  const p = calcPayroll(emp);
+  const gross = p.grossIncome;
+  const ym = date.substring(0,7);
+  const usedTotal = advances.filter(a => a.empId === empId && (a.date||'').startsWith(ym))
+                            .reduce((s,a) => s + (parseFloat(a.amount)||0), 0);
+
+  if (usedTotal + amount > gross) {
+    if (!confirm(`⚠️ ຍອດເບີກ (${fmt(usedTotal + amount)} ກີບ) ເກີນເງິນເດືອນ (${fmt(gross)} ກີບ)\nຕ້ອງການດຳເນີນການຕໍ່ບໍ?`)) return;
+  }
+
+  const rec = {
+    id: 'adv' + Date.now(),
+    empId, date, amount, note
+  };
+  advances.push(rec);
+  saveAdvances();
+
+  // Clear form
+  document.getElementById('adv-emp-select').value = '';
+  document.getElementById('adv-amount').value = '';
+  document.getElementById('adv-note').value = '';
+  document.getElementById('adv-balance-box').style.display = 'none';
+
+  renderAdvancePage();
+  renderDashboard();
+  alert('✅ ບັນທຶກການເບີກເງິນສຳເລັດ!');
+}
+
+function deleteAdvance(id) {
+  if (!confirm('ລຶບລາຍການເບີກເງິນນີ້ອອກ?')) return;
+  advances = advances.filter(a => a.id !== id);
+  saveAdvances();
+  renderAdvancePage();
+  renderDashboard();
+}
+
+// ===== REPORTS =====
+function renderReports() {
+  const active = employees.filter(e => e.status === 'active');
+  let totalGross = 0, totalNet = 0, totalAdvanceAmt = 0;
+
+  // Current month advances
+  const curMonth = document.getElementById('global-month') ? document.getElementById('global-month').value.padStart(2,'0') : String(new Date().getMonth()+1).padStart(2,'0');
+  const curYear  = document.getElementById('global-year')  ? document.getElementById('global-year').value  : String(new Date().getFullYear());
+  const curYM = curYear + '-' + curMonth;
+
+  const rows = active.map(e => {
+    const p = calcPayroll(e);
+    totalGross += p.grossIncome;
+    totalNet += p.netPay;
+    // advances this month for this employee
+    const empAdv = advances.filter(a => a.empId === e.id && (a.date||'').startsWith(curYM));
+    const empAdvTotal = empAdv.reduce((s,a) => s + (parseFloat(a.amount)||0), 0);
+    totalAdvanceAmt += empAdvTotal;
+    return `<tr>
+      <td><span class="badge badge-primary">${e.code}</span></td>
+      <td><strong>${e.firstname} ${e.lastname}</strong></td>
+      <td>${e.dept||'-'}</td>
+      <td>${fmt(p.base)}</td>
+      <td>${fmt(p.ot + p.bonus)}</td>
+      <td style="font-weight:600">${fmt(p.grossIncome)}</td>
+      <td style="color:var(--warning)">${empAdvTotal>0?fmt(empAdvTotal):'-'}</td>
+      <td style="color:var(--danger)">${p.otherDeduct>0?fmt(p.otherDeduct):'-'}</td>
+      <td style="font-weight:700;color:var(--success)">${fmt(p.netPay)}</td>
+    </tr>`;
+  });
+
+  document.getElementById('rpt-emp').textContent = active.length;
+  document.getElementById('rpt-gross').textContent = fmtShort(totalGross);
+  document.getElementById('rpt-net').textContent = fmtShort(totalNet);
+  document.getElementById('rpt-deductions').textContent = fmtShort(totalAdvanceAmt);
+
+  const tbody = document.getElementById('report-tbody');
+  const empty = document.getElementById('report-empty');
+
+  if (rows.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = '';
+  } else {
+    empty.style.display = 'none';
+    tbody.innerHTML = rows.join('') + `<tr style="background:var(--gray-50);font-weight:700">
+      <td colspan="3" style="font-weight:700">ລວມທັງໝົດ</td>
+      <td></td><td></td>
+      <td style="font-weight:700">${fmt(totalGross)}</td>
+      <td style="color:var(--warning);font-weight:700">${fmt(totalAdvanceAmt)}</td>
+      <td></td>
+      <td style="color:var(--success);font-weight:700">${fmt(totalNet)}</td>
+    </tr>`;
+  }
+
+  const m = getMonthNames()[parseInt(document.getElementById('global-month').value)-1];
+  const y = document.getElementById('global-year').value;
+  document.getElementById('report-period-label').textContent = 'ເດືອນ ' + m + ' ' + y;
+}
+
+function printReport() {
+  window.print();
+}
+
+// ===== PAYSLIP =====
+function renderPayslipSelect() {
+  const sel = document.getElementById('payslip-emp-select');
+  sel.innerHTML = '<option value="">-- ເລືອກພະນັກງານ --</option>' +
+    employees.map(e => `<option value="${e.id}">${e.firstname} ${e.lastname} (${e.code})</option>`).join('');
+}
+
+function generatePayslip() {
+  const id = document.getElementById('payslip-emp-select').value;
+  if (!id) {
+    document.getElementById('payslip-preview').innerHTML = `<div class="empty-state" style="background:#fff;border-radius:12px;border:1px solid var(--gray-200);padding:60px"><div class="empty-icon">🧾</div><h3>ເລືອກພະນັກງານ</h3></div>`;
+    return;
+  }
+  const emp = employees.find(e => e.id === id);
+  if (!emp) return;
+  const p = calcPayroll(emp);
+  const m = getMonthNames()[parseInt(document.getElementById('global-month').value)-1];
+  const y = document.getElementById('global-year').value;
+
+  document.getElementById('payslip-preview').innerHTML = `
+    <div class="payslip">
+      <div class="payslip-header">
+        <div style="font-size:13px;color:var(--gray-500);margin-bottom:4px">ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ</div>
+        <h2>ໃບຈ່າຍເງິນເດືອນ</h2>
+        <div style="font-size:13px;color:var(--gray-600);margin-top:4px">ເດືອນ ${m} ${y}</div>
+      </div>
+      <div class="payslip-info">
+        <div class="info-item"><span class="info-label">ລະຫັດ:</span><span>${emp.code}</span></div>
+        <div class="info-item"><span class="info-label">ຊື່-ນາມສະກຸນ:</span><span>${emp.firstname} ${emp.lastname}</span></div>
+        <div class="info-item"><span class="info-label">ຕຳແໜ່ງ:</span><span>${emp.position||'-'}</span></div>
+        <div class="info-item"><span class="info-label">ພະແນກ:</span><span>${emp.dept||'-'}</span></div>
+        <div class="info-item"><span class="info-label">ສັນຍາ:</span><span>${emp.contract==='permanent'?'ຖາວອນ':emp.contract==='contract'?'ສັນຍາ':'ພາກສ່ວນ'}</span></div>
+        <div class="info-item"><span class="info-label">ວັນທີ່ເລີ່ມ:</span><span>${emp.startdate||'-'}</span></div>
+      </div>
+      <table style="margin-bottom:16px">
+        <thead><tr><th>ລາຍການ</th><th style="text-align:right">ກີບ</th></tr></thead>
+        <tbody>
+          <tr style="background:var(--success-light)"><td colspan="2" style="font-weight:700;color:var(--success)">📥 ລາຍຮັບ</td></tr>
+          <tr><td>ເງິນເດືອນພື້ນຖານ</td><td style="text-align:right">${fmt(p.base)}</td></tr>
+          ${p.posAllow?`<tr><td>ຄ່າຕຳແໜ່ງ</td><td style="text-align:right">${fmt(p.posAllow)}</td></tr>`:''}
+          ${p.transAllow?`<tr><td>ຄ່າເດີນທາງ</td><td style="text-align:right">${fmt(p.transAllow)}</td></tr>`:''}
+          ${p.utilAllow?`<tr><td>ຄ່ານ້ຳ/ໄຟ</td><td style="text-align:right">${fmt(p.utilAllow)}</td></tr>`:''}
+          ${p.ot?`<tr><td>ໂອທີ</td><td style="text-align:right">${fmt(p.ot)}</td></tr>`:''}
+          ${p.holidayPay?`<tr><td>ເງິນວັນທິດ</td><td style="text-align:right">${fmt(p.holidayPay)}</td></tr>`:''}
+          ${p.bonus?`<tr><td>ໂບນັດ</td><td style="text-align:right">${fmt(p.bonus)}</td></tr>`:''}
+          ${p.diligenceAllow?`<tr><td>ເງິນຂະຫຍັນ</td><td style="text-align:right">${fmt(p.diligenceAllow)}</td></tr>`:''}
+          ${p.specialAllow?`<tr><td>ເງິນພະເສດ</td><td style="text-align:right">${fmt(p.specialAllow)}</td></tr>`:''}
+          <tr style="font-weight:700;background:var(--gray-50)"><td>ລວມລາຍຮັບ</td><td style="text-align:right;color:var(--success)">${fmt(p.grossIncome)}</td></tr>
+          <tr style="background:var(--danger-light)"><td colspan="2" style="font-weight:700;color:var(--danger)">📤 ການຫັກ</td></tr>
+          ${p.absentTotal?`<tr><td>ຂາດວຽກ (${p.absentDays} ວັນ × ${fmt(p.absentDeductPerDay)})</td><td style="text-align:right;color:var(--danger)">-${fmt(p.absentTotal)}</td></tr>`:''}
+          ${p.errorDeduct?`<tr><td>ຕັດ (ຜິດພາດ)</td><td style="text-align:right;color:var(--danger)">-${fmt(p.errorDeduct)}</td></tr>`:''}
+          ${p.otherDeduct?`<tr><td>ຫັກອື່ນໆ</td><td style="text-align:right;color:var(--danger)">-${fmt(p.otherDeduct)}</td></tr>`:''}
+          ${!p.absentTotal&&!p.errorDeduct&&!p.otherDeduct?'<tr><td colspan="2" style="text-align:center;color:var(--gray-400);font-size:12px">ບໍ່ມີການຫັກ</td></tr>':''}
+          <tr style="font-weight:700;background:var(--gray-50)"><td>ລວມການຫັກ</td><td style="text-align:right;color:var(--danger)">-${fmt(p.totalDeductions)}</td></tr>
+        </tbody>
+      </table>
+      <div style="background:linear-gradient(135deg,var(--success),#057a55);border-radius:10px;padding:16px 24px;color:#fff;display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:14px;font-weight:600">💵 ເງິນສຸດທິ (NET PAY)</div>
+        <div style="font-size:24px;font-weight:800">${fmt(p.netPay)} ກີບ</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;padding-top:20px;border-top:1px solid var(--gray-200)">
+        <div style="text-align:center"><div style="font-size:12px;color:var(--gray-500)">ລາຍເຊັນຜູ້ຈ່າຍ</div><div style="margin-top:30px;border-top:1px solid var(--gray-400);padding-top:4px;font-size:12px">ວັນທີ:________</div></div>
+        <div style="text-align:center"><div style="font-size:12px;color:var(--gray-500)">ລາຍເຊັນຜູ້ຮັບ</div><div style="margin-top:30px;border-top:1px solid var(--gray-400);padding-top:4px;font-size:12px">${emp.firstname} ${emp.lastname}</div></div>
+      </div>
+    </div>
+  `;
+}
+
+function printPayslip() {
+  window.print();
+}
+
+// ===== SETTINGS PAGE =====
+function renderSettings() {
+  renderPosList();
+  renderDeptList();
+  loadFXRates();
+}
+
+function renderPosList() {
+  const all = getAllPositions();
+  document.getElementById('pos-count-badge').textContent = all.length + ' ຕຳແໜ່ງ';
+  document.getElementById('pos-list-settings').innerHTML = all.map(p => {
+    const isCustom = customPositions.includes(p);
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:8px;margin-bottom:4px;background:${isCustom?'var(--primary-light)':'var(--gray-50)'};border:1px solid ${isCustom?'#c3d4f7':'var(--gray-200)'}">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:13px">${p}</span>
+        ${isCustom?'<span class="badge badge-primary" style="font-size:10px">ເພີ່ມໃໝ່</span>':''}
+      </div>
+      ${isCustom
+        ? `<button class="btn btn-danger btn-sm" onclick="deleteCustomPosition('${p.replace(/'/g,"\\'")}')">🗑️</button>`
+        : `<span style="font-size:11px;color:var(--gray-400)">ຄ່າເລີ່ມຕົ້ນ</span>`
+      }
+    </div>`;
+  }).join('');
+}
+
+function renderDeptList() {
+  const all = getAllDepts();
+  document.getElementById('dept-count-badge').textContent = all.length + ' ພະແນກ';
+  document.getElementById('dept-list-settings').innerHTML = all.map(d => {
+    const isCustom = customDepts.includes(d);
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:8px;margin-bottom:4px;background:${isCustom?'var(--primary-light)':'var(--gray-50)'};border:1px solid ${isCustom?'#c3d4f7':'var(--gray-200)'}">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:13px">${d}</span>
+        ${isCustom?'<span class="badge badge-primary" style="font-size:10px">ເພີ່ມໃໝ່</span>':''}
+      </div>
+      ${isCustom
+        ? `<button class="btn btn-danger btn-sm" onclick="deleteCustomDept('${d.replace(/'/g,"\\'")}')">🗑️</button>`
+        : `<span style="font-size:11px;color:var(--gray-400)">ຄ່າເລີ່ມຕົ້ນ</span>`
+      }
+    </div>`;
+  }).join('');
+}
+
+function addPositionFromSettings() {
+  const input = document.getElementById('new-position-input');
+  const val = input.value.trim();
+  if (!val) { input.focus(); return; }
+  if (getAllPositions().map(p=>p.toLowerCase()).includes(val.toLowerCase())) {
+    alert('ຕຳແໜ່ງ "' + val + '" ມີຢູ່ແລ້ວ'); return;
+  }
+  customPositions.push(val);
+  apiSave('k2_positions', customPositions);
+  input.value = '';
+  renderPosList();
+}
+
+function addDeptFromSettings() {
+  const input = document.getElementById('new-dept-input');
+  const val = input.value.trim();
+  if (!val) { input.focus(); return; }
+  if (getAllDepts().map(d=>d.toLowerCase()).includes(val.toLowerCase())) {
+    alert('ພະແນກ "' + val + '" ມີຢູ່ແລ້ວ'); return;
+  }
+  customDepts.push(val);
+  apiSave('k2_depts', customDepts);
+  input.value = '';
+  renderDeptList();
+}
+
+function deleteCustomPosition(name) {
+  if (!confirm('ລຶບຕຳແໜ່ງ "' + name + '" ອອກ?')) return;
+  customPositions = customPositions.filter(p => p !== name);
+  apiSave('k2_positions', customPositions);
+  renderPosList();
+}
+
+function deleteCustomDept(name) {
+  if (!confirm('ລຶບພະແນກ "' + name + '" ອອກ?')) return;
+  customDepts = customDepts.filter(d => d !== name);
+  apiSave('k2_depts', customDepts);
+  renderDeptList();
+}
+
+// ===== CASHFLOW =====
+let transactions = [];
+let cfTab = 'day';
+
+const CF_INCOME_CATS = ['ເງິນເດືອນ','ຂາຍສິນຄ້າ','ການບໍລິການ','ດອກເບ້ຍ','ເງິນໂອນ','ໂບນັດ','ອື່ນໆ (ລາຍຮັບ)'];
+const CF_EXPENSE_CATS = ['ຄ່າໃຊ້ຈ່າຍທົ່ວໄປ','ຄ່ານ້ຳ/ໄຟ','ຄ່າເຊົ່າ','ຄ່າອາຫານ','ຄ່າເດີນທາງ','ຄ່າວັດສະດຸ','ຄ່າຈ້າງ','ຄ່າສ້ອມແປງ','ຄ່າການຕະຫຼາດ','ຄ່າພາສີ','ອື່ນໆ (ລາຍຈ່າຍ)'];
+
+function saveCfData() {
+  apiSave('k2_transactions', transactions);
+}
+
+function setCfTab(tab, el) {
+  cfTab = tab;
+  document.querySelectorAll('.cf-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  // Set default date range for tab
+  const today = new Date();
+  const fmt = d => d.toISOString().split('T')[0];
+  if (tab === 'day') {
+    document.getElementById('cf-date-from').value = fmt(today);
+    document.getElementById('cf-date-to').value = fmt(today);
+  } else if (tab === 'week') {
+    const mon = new Date(today); mon.setDate(today.getDate() - today.getDay() + 1);
+    const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+    document.getElementById('cf-date-from').value = fmt(mon);
+    document.getElementById('cf-date-to').value = fmt(sun);
+  } else if (tab === 'month') {
+    document.getElementById('cf-date-from').value = fmt(new Date(today.getFullYear(), today.getMonth(), 1));
+    document.getElementById('cf-date-to').value = fmt(new Date(today.getFullYear(), today.getMonth()+1, 0));
+  } else if (tab === 'year') {
+    document.getElementById('cf-date-from').value = fmt(new Date(today.getFullYear(), 0, 1));
+    document.getElementById('cf-date-to').value = fmt(new Date(today.getFullYear(), 11, 31));
+  }
+  renderCashflow();
+}
+
+function getFilteredTransactions() {
+  const search = (document.getElementById('cf-search').value || '').toLowerCase();
+  const type = document.getElementById('cf-filter-type').value;
+  const cat = document.getElementById('cf-filter-cat').value;
+  const from = document.getElementById('cf-date-from').value;
+  const to = document.getElementById('cf-date-to').value;
+  return transactions.filter(t => {
+    if (search && !`${t.description} ${t.category} ${t.note}`.toLowerCase().includes(search)) return false;
+    if (type && t.type !== type) return false;
+    if (cat && t.category !== cat) return false;
+    if (from && t.date < from) return false;
+    if (to && t.date > to) return false;
+    return true;
+  });
+}
+
+function renderCashflow() {
+  const filtered = getFilteredTransactions();
+
+  // Update category dropdown options from all transactions
+  const allCats = [...new Set(transactions.map(t => t.category))].sort();
+  const catSel = document.getElementById('cf-filter-cat');
+  const curCat = catSel.value;
+  catSel.innerHTML = '<option value="">ທຸກໝວດ</option>' + allCats.map(c => `<option value="${c}" ${c===curCat?'selected':''}>${c}</option>`).join('');
+
+  // Summaries
+  const incTxns = filtered.filter(t => t.type === 'income');
+  const expTxns = filtered.filter(t => t.type === 'expense');
+  const totalInc = incTxns.reduce((s,t) => s + t.amount, 0);
+  const totalExp = expTxns.reduce((s,t) => s + t.amount, 0);
+  const balance = totalInc - totalExp;
+
+  document.getElementById('cf-total-income').textContent = fmt(totalInc) + ' ກີບ';
+  document.getElementById('cf-total-expense').textContent = fmt(totalExp) + ' ກີບ';
+  document.getElementById('cf-balance').textContent = fmt(Math.abs(balance)) + ' ກີບ' + (balance < 0 ? ' (ຂາດ)' : '');
+  document.getElementById('cf-income-count').textContent = incTxns.length + ' ລາຍການ';
+  document.getElementById('cf-expense-count').textContent = expTxns.length + ' ລາຍການ';
+
+  const tabLabels = { day:'ລາຍວັນ', week:'ລາຍອາທິດ', month:'ລາຍເດືອນ', year:'ລາຍປີ' };
+  document.getElementById('cf-period-label').textContent = tabLabels[cfTab] || '';
+  document.getElementById('cf-table-title').textContent = `ລາຍການ${tabLabels[cfTab]||''} (${filtered.length} ລາຍການ)`;
+
+  const tbody = document.getElementById('cf-tbody');
+  const empty = document.getElementById('cf-empty');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+
+  // Group by date descending
+  const grouped = {};
+  [...filtered].sort((a,b) => b.date.localeCompare(a.date)).forEach(t => {
+    if (!grouped[t.date]) grouped[t.date] = [];
+    grouped[t.date].push(t);
+  });
+
+  let html = '';
+  for (const [date, txns] of Object.entries(grouped)) {
+    const dayInc = txns.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+    const dayExp = txns.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+    const d = new Date(date);
+    const dayNames = ['ອາທິດ','ຈັນ','ອັງຄານ','ພຸດ','ພະຫັດ','ສຸກ','ເສົາ'];
+    html += `<tr><td colspan="7" class="cf-group-header">
+      📅 ${dayNames[d.getDay()]} ${date}
+      &nbsp;&nbsp;<span style="color:var(--success);font-weight:600">+${fmt(dayInc)}</span>
+      &nbsp;<span style="color:var(--danger);font-weight:600">-${fmt(dayExp)}</span>
+      &nbsp;<span style="color:var(--primary);font-weight:700">ຍອດ: ${fmt(dayInc-dayExp)}</span>
+    </td></tr>`;
+    txns.forEach(t => {
+      html += `<tr>
+        <td>${t.date}</td>
+        <td><span class="cf-type-badge cf-type-${t.type}">${t.type==='income'?'📥 ລາຍຮັບ':'📤 ລາຍຈ່າຍ'}</span></td>
+        <td>${t.category}</td>
+        <td>${t.description}</td>
+        <td class="cf-amount-${t.type}">${t.type==='income'?'+':'-'}${fmt(t.amount)}</td>
+        <td style="color:var(--gray-500);font-size:12px">${t.note||'-'}</td>
+        <td class="no-print">
+          <button class="btn btn-outline btn-sm" onclick="openCfModal('${t.id}')">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteCfTransaction('${t.id}')">🗑️</button>
+        </td>
+      </tr>`;
+    });
+  }
+  tbody.innerHTML = html;
+}
+
+function clearCfFilters() {
+  document.getElementById('cf-search').value = '';
+  document.getElementById('cf-filter-type').value = '';
+  document.getElementById('cf-filter-cat').value = '';
+  document.getElementById('cf-date-from').value = '';
+  document.getElementById('cf-date-to').value = '';
+  renderCashflow();
+}
+
+function updateCfCategories() {
+  const type = document.getElementById('cf-type').value;
+  const cats = type === 'income' ? CF_INCOME_CATS : CF_EXPENSE_CATS;
+  document.getElementById('cf-category').innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+}
+
+function openCfModal(id) {
+  document.getElementById('cf-modal').classList.add('show');
+  updateCfCategories();
+  if (id) {
+    const t = transactions.find(x => x.id === id);
+    if (!t) return;
+    document.getElementById('cf-modal-title').textContent = 'ແກ້ໄຂລາຍການ';
+    document.getElementById('cf-edit-id').value = t.id;
+    document.getElementById('cf-date').value = t.date;
+    document.getElementById('cf-type').value = t.type;
+    updateCfCategories();
+    document.getElementById('cf-category').value = t.category;
+    document.getElementById('cf-amount').value = t.amount;
+    document.getElementById('cf-description').value = t.description;
+    document.getElementById('cf-note').value = t.note || '';
+  } else {
+    document.getElementById('cf-modal-title').textContent = 'ເພີ່ມລາຍການໃໝ່';
+    document.getElementById('cf-edit-id').value = '';
+    document.getElementById('cf-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('cf-type').value = 'income';
+    updateCfCategories();
+    document.getElementById('cf-amount').value = '';
+    document.getElementById('cf-description').value = '';
+    document.getElementById('cf-note').value = '';
+  }
+}
+
+function closeCfModal() {
+  document.getElementById('cf-modal').classList.remove('show');
+}
+
+function saveCfTransaction() {
+  const date = document.getElementById('cf-date').value;
+  const type = document.getElementById('cf-type').value;
+  const category = document.getElementById('cf-category').value;
+  const amount = parseFloat(document.getElementById('cf-amount').value);
+  const description = document.getElementById('cf-description').value.trim();
+  const note = document.getElementById('cf-note').value.trim();
+
+  if (!date || !amount || !description) {
+    alert('ກະລຸນາປ້ອນຂໍ້ມູນທີ່ຈຳເປັນ (*)');
+    return;
+  }
+
+  const editId = document.getElementById('cf-edit-id').value;
+  const id = editId || Date.now().toString();
+  const tx = { id, date, type, category, amount, description, note };
+
+  const idx = transactions.findIndex(t => t.id === id);
+  if (idx >= 0) transactions[idx] = tx;
+  else transactions.push(tx);
+
+  saveCfData();
+  closeCfModal();
+  renderCashflow();
+}
+
+function deleteCfTransaction(id) {
+  if (!confirm('ທ່ານແນ່ໃຈບໍ່ທີ່ຈະລຶບລາຍການນີ້?')) return;
+  transactions = transactions.filter(t => t.id !== id);
+  saveCfData();
+  renderCashflow();
+}
+
+// ===== INIT =====
+// ─── API helpers ───────────────────────────────────────────────────────────
+function apiSave(key, value) {
+  fetch('/api/data/' + key, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ value: value })
+  }).catch(function(e) { console.error('apiSave error:', key, e); });
+}
+
+async function loadAllData() {
+  const keys = [
+    'payroll_employees', 'k2_users', 'k2_positions',
+    'k2_depts', 'k2_transactions', 'k2_cashsessions', 'k2_fxrates', 'k2_advances'
+  ];
+  const results = await Promise.all(
+    keys.map(k => fetch('/api/data/' + k, { credentials: 'include' }).then(r => r.json()))
+  );
+  employees       = results[0].value || [];
+  const savedUsr  = results[1].value;
+  if (savedUsr && savedUsr.length > 0) appUsers = savedUsr;
+  customPositions = results[2].value || [];
+  customDepts     = results[3].value || [];
+  transactions    = results[4].value || [];
+  cashSessions    = results[5].value || [];
+  if (results[6].value) fxRates = results[6].value;
+  advances        = results[7].value || [];
+}
+
+function setServerStatus(ok) {
+  const el = document.getElementById('server-status');
+  if (!el) return;
+  el.style.display = 'flex';
+  el.innerHTML = ok
+    ? '<span style="color:#22c55e;font-size:11px">🟢 ເຊື່ອມຕໍ່ Server ສຳເລັດ</span>'
+    : '<span style="color:#f87171;font-size:11px">🔴 Server ບໍ່ໄດ້ເຮັດວຽກ — ກວດ start.bat</span>';
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+  const today = new Date().toISOString().split('T')[0];
+  const cfFrom = document.getElementById('cf-date-from');
+  const cfTo   = document.getElementById('cf-date-to');
+  if (cfFrom) cfFrom.value = today;
+  if (cfTo)   cfTo.value   = today;
+
+  try {
+    const res = await fetch('/api/auth/me', { credentials: 'include' });
+    setServerStatus(true);
+    if (res.ok) {
+      const data = await res.json();
+      currentUser = data.user;
+      try { await loadAllData(); } catch(e2) { console.warn('loadAllData:', e2); }
+      document.getElementById('login-overlay').style.display = 'none';
+      applyPermissionsToUI();
+      renderDashboard();
+      updateCfCategories();
+    } else {
+      document.getElementById('login-overlay').style.display = 'flex';
+    }
+  } catch (e) {
+    setServerStatus(false);
+    document.getElementById('login-overlay').style.display = 'flex';
+    console.error('Init error:', e);
+  }
+});
+
+function loadSampleData() {
+  const samples = [
+    { id:'s1', code:'EMP001', firstname:'ສົມສຸກ', lastname:'ວົງວິໄລ', gender:'male', dob:'1990-03-15', phone:'0201234567', email:'somsuk@company.la', position:'ຜູ້ຈັດການ', dept:'ບໍລິຫານ', startdate:'2020-01-01', contract:'permanent', status:'active', baseSalary:12000000, positionAllow:2000000, transportAllow:500000, utilityAllow:0, ot:0, bonus:1000000, otherDeduct:0, note:'' },
+    { id:'s2', code:'EMP002', firstname:'ນາງ ແພງ', lastname:'ສີທອງ', gender:'female', dob:'1995-07-20', phone:'0209876543', email:'phaeng@company.la', position:'ນັກບັນຊີ', dept:'ການເງິນ', startdate:'2021-06-01', contract:'permanent', status:'active', baseSalary:7500000, positionAllow:500000, transportAllow:300000, utilityAllow:0, ot:500000, bonus:0, otherDeduct:0, note:'' },
+    { id:'s3', code:'EMP003', firstname:'ບຸນມີ', lastname:'ຄຳສຸກ', gender:'male', dob:'1988-11-30', phone:'0203334444', email:'bounmy@company.la', position:'ວິສະວະກອນ', dept:'ເຕັກນິກ', startdate:'2019-03-15', contract:'permanent', status:'active', baseSalary:9000000, positionAllow:1000000, transportAllow:400000, utilityAllow:200000, ot:800000, bonus:500000, otherDeduct:0, note:'' },
+    { id:'s4', code:'EMP004', firstname:'ນາງ ສາຍທອງ', lastname:'ພົມມາ', gender:'female', dob:'1997-04-10', phone:'0205556666', email:'saithong@company.la', position:'ພະນັກງານຂາຍ', dept:'ການຕະຫຼາດ', startdate:'2022-09-01', contract:'contract', status:'active', baseSalary:5500000, positionAllow:0, transportAllow:300000, utilityAllow:0, ot:300000, bonus:700000, otherDeduct:100000, note:'' },
+    { id:'s5', code:'EMP005', firstname:'ທອງໄລ', lastname:'ສີວິໄລ', gender:'male', dob:'1992-08-25', phone:'0207778888', email:'thonglai@company.la', position:'ຜູ້ຊ່ວຍຜູ້ຈັດການ', dept:'ບໍລິຫານ', startdate:'2020-07-01', contract:'permanent', status:'active', baseSalary:10000000, positionAllow:1500000, transportAllow:500000, utilityAllow:0, ot:0, bonus:0, otherDeduct:500000, note:'' },
+  ];
+  employees = samples;
+  saveData();
+  renderDashboard();
+  renderEmployees();
+  renderPayrollList();
+  renderPayslipSelect();
+  alert('ໂຫລດຂໍ້ມູນຕົວຢ່າງ 5 ຄົນ ສຳເລັດ!');
+}
+
+// ===== CASHCHECK SYSTEM =====
+let cashSessions = [];
+let currentCCSessionId = null;
+
+function saveCCSessions() {
+  apiSave('k2_cashsessions', cashSessions);
+}
+function getCCSession(id) {
+  return cashSessions.find(s => s.id === id);
+}
+
+function openCCModal() {
+  const isStaff = currentUser && currentUser.role === 'staff';
+  const cashierRow      = document.getElementById('cc-cashier-row');
+  const staffCashierRow = document.getElementById('cc-staff-cashier-row');
+
+  if (isStaff) {
+    // Staff: auto-assign to self, hide selector
+    if (cashierRow)      cashierRow.style.display = 'none';
+    if (staffCashierRow) staffCashierRow.style.display = '';
+    const nameDisplay = document.getElementById('cc-staff-name-display');
+    if (nameDisplay) nameDisplay.textContent = (currentUser.fullname || currentUser.username) + ' (ຕົວເຈົ້າ)';
+    // Pre-set hidden cashier select to current user
+    const sel = document.getElementById('cc-new-cashier');
+    if (sel) sel.innerHTML = `<option value="${currentUser.id}">${currentUser.fullname}</option>`;
+  } else {
+    // Admin/Manager: show full cashier selector
+    if (cashierRow)      cashierRow.style.display = '';
+    if (staffCashierRow) staffCashierRow.style.display = 'none';
+    const cashiers = appUsers.filter(u => u.active && u.perms && u.perms.cashcheck);
+    const sel = document.getElementById('cc-new-cashier');
+    if (!cashiers.length) { alert('ຍັງບໍ່ມີ Cashier ທີ່ໄດ້ຮັບສິດ. ກະລຸນາຕັ້ງ Permission ໃຫ້ຜູ້ໃຊ້ກ່ອນ'); return; }
+    sel.innerHTML = cashiers.map(u => `<option value="${u.id}">${u.fullname} (${u.username})</option>`).join('');
+  }
+  document.getElementById('cc-new-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('cc-modal').classList.add('show');
+}
+
+function createCCSession() {
+  const date = document.getElementById('cc-new-date').value;
+  const shift = document.getElementById('cc-new-shift').value;
+  const cashierId = document.getElementById('cc-new-cashier').value;
+  if (!date || !cashierId) { alert('ກະລຸນາເລືອກວັນທີ່ ແລະ Cashier'); return; }
+  const cashier = appUsers.find(u => u.id === cashierId);
+  const dup = cashSessions.find(s => s.date === date && s.shift === shift && s.cashierId === cashierId);
+  if (dup) { alert('ຮອບນີ້ມີຢູ່ແລ້ວ!'); return; }
+  const session = {
+    id: 'cc' + Date.now(), date, shift,
+    cashierId, cashierName: cashier ? cashier.fullname : '',
+    cashSales: 0, transfers: [], debts: [], returns: [], expenses: [],
+    status: 'open', note: ''
+  };
+  cashSessions.push(session);
+  saveCCSessions();
+  document.getElementById('cc-modal').classList.remove('show');
+  renderCashCheckList();
+  openCCDetail(session.id);
+}
+
+function calcCC(s) {
+  const totalTransfers = (s.transfers||[]).reduce((a,t) => a + t.amount, 0);
+  const totalDebts     = (s.debts||[]).reduce((a,t) => a + t.amount, 0);
+  const totalReturns   = (s.returns||[]).reduce((a,t) => a + t.amount, 0);
+  const totalExpenses  = (s.expenses||[]).reduce((a,t) => a + t.amount, 0);
+  const gross      = (s.cashSales||0) + totalTransfers;
+  const deductions = totalDebts + totalReturns + totalExpenses;
+  const net        = gross - deductions;
+  return { totalTransfers, totalDebts, totalReturns, totalExpenses, gross, deductions, net };
+}
+
+function renderCashCheckList() {
+  const cashiers = appUsers.filter(u => u.active);
+  const cashierSel = document.getElementById('cc-filter-cashier');
+  const curCashier = cashierSel ? cashierSel.value : '';
+  if (cashierSel) {
+    cashierSel.innerHTML = '<option value="">👥 ທຸກ Cashier</option>' +
+      cashiers.map(u => `<option value="${u.id}" ${u.id===curCashier?'selected':''}>${u.fullname}</option>`).join('');
+  }
+  const filterDate    = document.getElementById('cc-filter-date') ? document.getElementById('cc-filter-date').value : '';
+  const filterCashier = curCashier;
+  const filterStatus  = document.getElementById('cc-filter-status') ? document.getElementById('cc-filter-status').value : '';
+
+  let filtered = cashSessions.filter(s => {
+    if (filterDate && s.date !== filterDate) return false;
+    if (filterCashier && s.cashierId !== filterCashier) return false;
+    if (filterStatus && s.status !== filterStatus) return false;
+    if (currentUser && currentUser.role === 'staff' && s.cashierId !== currentUser.id) return false;
+    return true;
+  });
+  filtered.sort((a,b) => b.date.localeCompare(a.date));
+
+  const tbody = document.getElementById('cc-list-tbody');
+  const empty = document.getElementById('cc-list-empty');
+  if (!tbody) return;
+
+  if (filtered.length === 0) { tbody.innerHTML = ''; empty.style.display = ''; return; }
+  empty.style.display = 'none';
+
+  const shiftLabels = { morning:'🌅 ເຊົ້າ', afternoon:'☀️ ບ່າຍ', evening:'🌙 ແລງ' };
+  const shiftClass  = { morning:'shift-m', afternoon:'shift-a', evening:'shift-e' };
+  const statusMap   = {
+    open:      '<span class="badge badge-warning">🟡 ເປີດຢູ່</span>',
+    submitted: '<span class="badge badge-danger" style="background:var(--danger);color:#fff">🔴 ລໍຮັບ</span>',
+    approved:  '<span class="badge badge-success" style="background:var(--success);color:#fff">🟢 ຮັບແລ້ວ</span>'
+  };
+
+  tbody.innerHTML = filtered.map(s => {
+    const c = calcCC(s);
+    const isAdmin = currentUser && (currentUser.role==='admin'||currentUser.role==='manager');
+    return `<tr>
+      <td>${s.date}</td>
+      <td><strong>${s.cashierName}</strong></td>
+      <td><span class="shift-badge ${shiftClass[s.shift]||''}">${shiftLabels[s.shift]||s.shift}</span></td>
+      <td style="color:var(--success);font-weight:600">${fmt(s.cashSales)}</td>
+      <td style="color:var(--primary)">${fmt(c.totalTransfers)}</td>
+      <td style="color:var(--warning)">${fmt(c.totalDebts)}</td>
+      <td style="color:var(--danger)">${fmt(c.totalReturns)}</td>
+      <td style="color:var(--danger)">${fmt(c.totalExpenses)}</td>
+      <td style="font-weight:800;color:${c.net>=0?'var(--success)':'var(--danger)'}">${fmt(c.net)}</td>
+      <td>${statusMap[s.status]||s.status}</td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-outline btn-sm" onclick="openCCDetail('${s.id}')">📂 ເປີດ</button>
+        ${isAdmin&&s.status==='submitted'?`<button class="btn btn-success btn-sm" onclick="approveCCSession('${s.id}')">✅</button>`:''}
+        ${currentUser&&currentUser.role==='admin'?`<button class="btn btn-danger btn-sm" onclick="deleteCCSession('${s.id}')">🗑️</button>`:''}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function openCCDetail(id) {
+  currentCCSessionId = id;
+  const s = getCCSession(id);
+  if (!s) return;
+  const shiftLabels = { morning:'ເຊົ້າ', afternoon:'ບ່າຍ', evening:'ແລງ' };
+  const statusLbl   = { open:'🟡 ເປີດຢູ່', submitted:'🔴 ລໍຮັບການອານຸມັດ', approved:'🟢 ຮັບແລ້ວ' };
+  document.getElementById('cc-detail-title').textContent = `ຮອບ${shiftLabels[s.shift]||''} — ${s.cashierName}`;
+  const approvedInfo = s.approvedBy ? `  |  ອານຸມັດໂດຍ: ${s.approvedBy}` : '';
+  document.getElementById('cc-detail-sub').textContent   = `ວັນທີ່: ${s.date}  |  ສະຖານະ: ${statusLbl[s.status]||s.status}${approvedInfo}`;
+  document.getElementById('cc-detail-panel').style.display = '';
+  document.getElementById('cc-cash-sales').value   = s.cashSales || '';
+  document.getElementById('cc-session-note').value = s.note || '';
+  if (document.getElementById('cc-pos-total')) {
+    document.getElementById('cc-pos-total').value = s.posTotalOriginal || '';
+    if (s.posTotalCurrency) document.getElementById('cc-pos-cur').value = s.posTotalCurrency;
+  }
+  const locked   = s.status === 'approved';  // ລັອກ ສະເພາະຕອນ approved ເທົ່ານັ້ນ
+  const isAdmin  = currentUser && (currentUser.role === 'admin' || currentUser.role === 'manager');
+  // ປຸ່ມ ສົ່ງຍອດ: ສະແດງຕອນ open ຫຼື submitted (ຍັງສາມາດ re-submit ຫຼັງແກ້ໄຂ)
+  const submitBtn = document.getElementById('cc-submit-btn');
+  if (submitBtn) {
+    submitBtn.style.display = locked ? 'none' : '';
+    submitBtn.textContent   = s.status === 'submitted' ? '📤 ສົ່ງຄືນ' : '📤 ສົ່ງຍອດ';
+  }
+  // ປຸ່ມ ຮັບຍອດ: ສະແດງໃຫ້ admin/manager ໃນຕອນ submitted
+  document.getElementById('cc-approve-btn').style.display = (isAdmin && s.status === 'submitted') ? '' : 'none';
+  document.querySelectorAll('#cc-detail-panel input[type=number], #cc-detail-panel input[type=text]').forEach(el => el.disabled = locked);
+  document.querySelectorAll('#cc-detail-panel button.btn-primary, #cc-detail-panel button.btn-warning, #cc-detail-panel button.btn-danger').forEach(el => {
+    if (!el.id) el.disabled = locked;
+  });
+  buildFXStrip();
+  renderCCLists(s);
+  updateCCSummary();
+  document.getElementById('cc-detail-panel').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function closeCCDetail() {
+  currentCCSessionId = null;
+  document.getElementById('cc-detail-panel').style.display = 'none';
+}
+
+function renderCCLists(s) {
+  const locked = s.status === 'approved';
+  const delBtn = (type, id) => locked ? '' : `<button class="btn btn-danger btn-sm" onclick="removeCCItem('${type}','${id}')">🗑️</button>`;
+  const origSpan = (t, color) => {
+    if (t.currency && t.currency !== 'LAK' && t.originalAmount) {
+      return `<span style="font-size:12px;color:${color};padding:6px 0">
+        ${currencyFlag(t.currency)} ${fmt(t.originalAmount)} ${t.currency}
+        <span style="font-size:11px;color:var(--gray-400)">(≈${fmt(t.amount)} ກີບ)</span>
+      </span>`;
+    }
+    return `<span style="font-size:13px;font-weight:600;color:${color};padding:6px 0">${fmt(t.amount)} ກີບ</span>`;
+  };
+
+  document.getElementById('cc-transfer-list').innerHTML = (s.transfers||[]).length
+    ? (s.transfers||[]).map(t => `<div class="cc-line cc-line-3" style="margin-bottom:6px">
+        <span style="font-size:13px;padding:6px 0">${t.ref}</span>
+        ${origSpan(t,'var(--primary)')}
+        ${delBtn('transfer',t.id)}
+      </div>`).join('')
+    : '<div style="color:var(--gray-400);font-size:12px;padding:4px 0">ຍັງບໍ່ມີລາຍການ</div>';
+
+  document.getElementById('cc-debt-list').innerHTML = (s.debts||[]).length
+    ? (s.debts||[]).map(t => `<div class="cc-line" style="grid-template-columns:1fr 1fr auto 36px;margin-bottom:6px">
+        <span style="font-size:13px;font-weight:600;padding:6px 0">👤 ${t.name}</span>
+        <span style="font-size:12px;color:var(--gray-500);padding:6px 0">${t.note||'-'}</span>
+        ${origSpan(t,'var(--warning)')}
+        ${delBtn('debt',t.id)}
+      </div>`).join('')
+    : '<div style="color:var(--gray-400);font-size:12px;padding:4px 0">ຍັງບໍ່ມີລາຍການ</div>';
+
+  document.getElementById('cc-return-list').innerHTML = (s.returns||[]).length
+    ? (s.returns||[]).map(t => `<div class="cc-line" style="grid-template-columns:1fr 1fr auto 36px;margin-bottom:6px">
+        <span style="font-size:13px;font-weight:600;padding:6px 0">👤 ${t.name}</span>
+        <span style="font-size:12px;color:var(--gray-500);padding:6px 0">${t.note||'-'}</span>
+        ${origSpan(t,'var(--danger)')}
+        ${delBtn('return',t.id)}
+      </div>`).join('')
+    : '<div style="color:var(--gray-400);font-size:12px;padding:4px 0">ຍັງບໍ່ມີລາຍການ</div>';
+
+  document.getElementById('cc-exp-list').innerHTML = (s.expenses||[]).length
+    ? (s.expenses||[]).map(t => `<div class="cc-line cc-line-3" style="margin-bottom:6px">
+        <span style="font-size:13px;padding:6px 0">${t.desc}</span>
+        ${origSpan(t,'var(--danger)')}
+        ${delBtn('expense',t.id)}
+      </div>`).join('')
+    : '<div style="color:var(--gray-400);font-size:12px;padding:4px 0">ຍັງບໍ່ມີລາຍການ</div>';
+}
+
+function addCCItem(type) {
+  if (!currentCCSessionId) return;
+  const s = getCCSession(currentCCSessionId);
+  if (!s || s.status === 'approved') return;
+  const id = 'i' + Date.now();
+  if (type === 'transfer') {
+    const ref = document.getElementById('cc-tr-ref').value.trim();
+    const origAmt = parseFloat(document.getElementById('cc-tr-amt').value);
+    const cur = document.getElementById('cc-tr-cur').value || 'LAK';
+    if (!ref || !origAmt) { alert('ກະລຸນາໃສ່ຂໍ້ມູນ'); return; }
+    s.transfers.push({ id, ref, currency: cur, originalAmount: origAmt, amount: toKIP(origAmt, cur) });
+    document.getElementById('cc-tr-ref').value = '';
+    document.getElementById('cc-tr-amt').value = '';
+    document.getElementById('cc-tr-cur').value = 'LAK';
+  } else if (type === 'debt') {
+    const name = document.getElementById('cc-db-name').value.trim();
+    const note = document.getElementById('cc-db-note').value.trim();
+    const origAmt = parseFloat(document.getElementById('cc-db-amt').value);
+    const cur = document.getElementById('cc-db-cur').value || 'LAK';
+    if (!name || !origAmt) { alert('ກະລຸນາໃສ່ຊື່ ແລະ ຈຳນວນ'); return; }
+    s.debts.push({ id, name, note, currency: cur, originalAmount: origAmt, amount: toKIP(origAmt, cur) });
+    document.getElementById('cc-db-name').value = '';
+    document.getElementById('cc-db-note').value = '';
+    document.getElementById('cc-db-amt').value  = '';
+    document.getElementById('cc-db-cur').value  = 'LAK';
+  } else if (type === 'return') {
+    const name = document.getElementById('cc-rt-name').value.trim();
+    const note = document.getElementById('cc-rt-note').value.trim();
+    const origAmt = parseFloat(document.getElementById('cc-rt-amt').value);
+    const cur = document.getElementById('cc-rt-cur').value || 'LAK';
+    if (!name || !origAmt) { alert('ກະລຸນາໃສ່ຊື່ ແລະ ຈຳນວນ'); return; }
+    s.returns.push({ id, name, note, currency: cur, originalAmount: origAmt, amount: toKIP(origAmt, cur) });
+    document.getElementById('cc-rt-name').value = '';
+    document.getElementById('cc-rt-note').value = '';
+    document.getElementById('cc-rt-amt').value  = '';
+    document.getElementById('cc-rt-cur').value  = 'LAK';
+  } else if (type === 'expense') {
+    const desc = document.getElementById('cc-ex-desc').value.trim();
+    const origAmt = parseFloat(document.getElementById('cc-ex-amt').value);
+    const cur = document.getElementById('cc-ex-cur').value || 'LAK';
+    if (!desc || !origAmt) { alert('ກະລຸນາໃສ່ຂໍ້ມູນ'); return; }
+    s.expenses.push({ id, desc, currency: cur, originalAmount: origAmt, amount: toKIP(origAmt, cur) });
+    document.getElementById('cc-ex-desc').value = '';
+    document.getElementById('cc-ex-amt').value  = '';
+    document.getElementById('cc-ex-cur').value  = 'LAK';
+  }
+  saveCCSessions();
+  renderCCLists(s);
+  updateCCSummary();
+}
+
+function removeCCItem(type, itemId) {
+  if (!currentCCSessionId) return;
+  const s = getCCSession(currentCCSessionId);
+  if (!s || s.status === 'approved') return;
+  if (type === 'transfer') s.transfers = s.transfers.filter(t => t.id !== itemId);
+  else if (type === 'debt')   s.debts    = s.debts.filter(t => t.id !== itemId);
+  else if (type === 'return') s.returns  = s.returns.filter(t => t.id !== itemId);
+  else if (type === 'expense') s.expenses = s.expenses.filter(t => t.id !== itemId);
+  saveCCSessions();
+  renderCCLists(s);
+  updateCCSummary();
+}
+
+function updateCCSummary() {
+  if (!currentCCSessionId) return;
+  const s = getCCSession(currentCCSessionId);
+  if (!s) return;
+
+  // --- POS Total ---
+  const posCur     = (document.getElementById('cc-pos-cur') || {}).value || 'LAK';
+  const posOrigAmt = parseFloat(document.getElementById('cc-pos-total')?.value) || 0;
+  s.posTotalSales     = toKIP(posOrigAmt, posCur);
+  s.posTotalCurrency  = posCur;
+  s.posTotalOriginal  = posOrigAmt;
+
+  // --- Cash Sales ---
+  const cashCur    = (document.getElementById('cc-cash-cur') || {}).value || 'LAK';
+  const cashOrigAmt= parseFloat(document.getElementById('cc-cash-sales')?.value) || 0;
+  s.cashSales          = toKIP(cashOrigAmt, cashCur);
+  s.cashSalesCurrency  = cashCur;
+  s.cashSalesOriginal  = cashOrigAmt;
+
+  saveCCSessions();
+
+  const c = calcCC(s);
+
+  // Update form displays
+  const posLAK = s.posTotalSales || 0;
+  const setEl  = (id, txt) => { const el = document.getElementById(id); if(el) el.textContent = txt; };
+
+  setEl('cc-pos-display',      fmt(posLAK) + ' ກີບ');
+  setEl('cc-cash-display',     fmt(s.cashSales) + ' ກີບ');
+  setEl('cc-transfer-total',   fmt(c.totalTransfers) + ' ກີບ');
+  setEl('cc-debt-total',       fmt(c.totalDebts) + ' ກີບ');
+  setEl('cc-return-total',     fmt(c.totalReturns) + ' ກີບ');
+  setEl('cc-exp-total',        fmt(c.totalExpenses) + ' ກີບ');
+
+  // POS verify box
+  const verifyEl = document.getElementById('cc-pos-verify');
+  if (verifyEl && posLAK > 0) {
+    const collectedTotal = c.gross + c.totalDebts; // cash + transfer + debt
+    const diff = collectedTotal - posLAK;
+    verifyEl.style.display = '';
+    if (Math.abs(diff) < 100) {
+      verifyEl.style.background = '#def7ec'; verifyEl.style.color = '#057a55';
+      verifyEl.textContent = '✅ ຍອດຕົງກັນ';
+    } else if (diff < 0) {
+      verifyEl.style.background = '#fde8e8'; verifyEl.style.color = '#c81e1e';
+      verifyEl.textContent = '⚠️ ຂາດ ' + fmt(Math.abs(diff)) + ' ກີບ (ນັບໄດ້ ' + fmt(collectedTotal) + ' | POS ' + fmt(posLAK) + ')';
+    } else {
+      verifyEl.style.background = '#fef3c7'; verifyEl.style.color = '#92400e';
+      verifyEl.textContent = '⚠️ ເກີນ ' + fmt(diff) + ' ກີບ (ນັບໄດ້ ' + fmt(collectedTotal) + ' | POS ' + fmt(posLAK) + ')';
+    }
+  } else if (verifyEl) { verifyEl.style.display = 'none'; }
+
+  // Summary box
+  setEl('s-pos',      posLAK > 0 ? fmt(posLAK) + ' ກີບ' : '-');
+  setEl('s-cash',     fmt(s.cashSales) + ' ກີບ');
+  setEl('s-transfer', fmt(c.totalTransfers) + ' ກີບ');
+  setEl('s-debt',     fmt(c.totalDebts) + ' ກີບ');
+  setEl('s-gross',    fmt(c.gross + c.totalDebts) + ' ກີບ');
+  setEl('s-return',   '- ' + fmt(c.totalReturns) + ' ກີບ');
+  setEl('s-exp',      '- ' + fmt(c.totalExpenses) + ' ກີບ');
+  setEl('s-deduct',   '- ' + fmt(c.deductions) + ' ກີບ');
+
+  // POS difference
+  const diffRow = document.getElementById('s-diff-row');
+  const diffEl  = document.getElementById('s-diff');
+  if (posLAK > 0 && diffRow && diffEl) {
+    diffRow.style.display = '';
+    const collectedTotal = c.gross + c.totalDebts;
+    const diff = collectedTotal - posLAK;
+    diffEl.textContent = (diff >= 0 ? '+' : '') + fmt(diff) + ' ກີບ';
+    diffEl.style.color = Math.abs(diff) < 100 ? '#34d399' : diff < 0 ? '#f87171' : '#fbbf24';
+  } else if (diffRow) { diffRow.style.display = 'none'; }
+
+  const netEl = document.getElementById('s-net');
+  netEl.textContent = fmt(c.net) + ' ກີບ';
+  netEl.style.color = c.net >= 0 ? '#34d399' : '#f87171';
+
+  // Currency Breakdown
+  buildCurrencyBreakdown(s, c);
+
+  renderCashCheckList();
+}
+
+function buildCurrencyBreakdown(s, c) {
+  const bdEl = document.getElementById('s-currency-breakdown');
+  const tbEl = document.getElementById('s-cur-table');
+  if (!bdEl || !tbEl) return;
+
+  // Collect by currency
+  const byCur = {};
+  const addEntry = (cur, origAmt, type) => {
+    if (!origAmt) return;
+    if (!byCur[cur]) byCur[cur] = { cash: 0, transfer: 0, debt: 0 };
+    byCur[cur][type] += origAmt;
+  };
+
+  // Cash
+  if (s.cashSalesOriginal && s.cashSalesCurrency) addEntry(s.cashSalesCurrency, s.cashSalesOriginal, 'cash');
+  // Transfers
+  (s.transfers||[]).forEach(t => { if(t.currency && t.currency !== 'LAK') addEntry(t.currency, t.originalAmount||0, 'transfer'); });
+  // Debts
+  (s.debts||[]).forEach(t => { if(t.currency && t.currency !== 'LAK') addEntry(t.currency, t.originalAmount||0, 'debt'); });
+
+  const flags = { USD:'🇺🇸', THB:'🇹🇭', CNY:'🇨🇳', LAK:'🇱🇦' };
+  const nonLAK = Object.entries(byCur).filter(([cur]) => cur !== 'LAK');
+
+  if (nonLAK.length === 0) { bdEl.style.display = 'none'; return; }
+  bdEl.style.display = '';
+
+  tbEl.innerHTML = nonLAK.map(([cur, v]) => `
+    <div style="display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.08)">
+      <span style="color:rgba(255,255,255,0.7)">${flags[cur]||''} ${cur}</span>
+      <span style="color:#93c5fd">
+        ${v.cash?'💵 '+fmt(v.cash):''}
+        ${v.transfer?' 🏦 '+fmt(v.transfer):''}
+        ${v.debt?' 📒 '+fmt(v.debt):''}
+        <span style="color:rgba(255,255,255,0.4);font-size:10px"> ${cur}</span>
+      </span>
+    </div>
+  `).join('');
+}
+
+function autoSaveCCSession() {
+  if (!currentCCSessionId) return;
+  const s = getCCSession(currentCCSessionId);
+  if (!s) return;
+  s.note = document.getElementById('cc-session-note').value;
+  saveCCSessions();
+}
+
+function submitCCSession() {
+  if (!currentCCSessionId) return;
+  const s = getCCSession(currentCCSessionId);
+  if (!s) return;
+  if (!confirm('ຢືນຢັນສົ່ງຍອດ? ຫຼັງຈາກສົ່ງແລ້ວຈະແກ້ໄຂບໍ່ໄດ້ອີກ')) return;
+  s.status = 'submitted';
+  saveCCSessions();
+  openCCDetail(s.id);
+  renderCashCheckList();
+  alert('ສົ່ງຍອດສຳເລັດ! ລໍຖ້າ Admin ອະນຸມັດ');
+}
+
+function approveCCSession(id) {
+  const s = getCCSession(id);
+  if (!s) return;
+  const c = calcCC(s);
+  if (!confirm(`ຢືນຢັນຮັບຍອດ / ອານຸມັດຮອບນີ້?\n\n💵 ຍອດສຸດທິ: ${fmt(c.net)} ກີບ\nCashier: ${s.cashierName} — ${s.date}`)) return;
+  s.status = 'approved';
+  s.approvedBy = currentUser ? currentUser.fullname : '';
+  s.approvedAt = new Date().toISOString();
+  saveCCSessions();
+  renderCashCheckList();
+}
+
+function approveCCSessionFromDetail() {
+  if (!currentCCSessionId) return;
+  approveCCSession(currentCCSessionId);
+  openCCDetail(currentCCSessionId);
+}
+
+function deleteCCSession(id) {
+  if (!confirm('ລຶບຮອບນີ້ອອກ?')) return;
+  cashSessions = cashSessions.filter(s => s.id !== id);
+  if (currentCCSessionId === id) closeCCDetail();
+  saveCCSessions();
+  renderCashCheckList();
+}
+
+function renderCashcheck() {
+  renderCashCheckList();
+}
+
+
+// ========== FX EXCHANGE RATES ==========
+let fxRates = {"USD":20800,"THB":580,"CNY":2900};
+
+function getRate(currency) {
+  if (currency === 'LAK') return 1;
+  return fxRates[currency] || 1;
+}
+
+function toKIP(amount, currency) {
+  return Math.round(amount * getRate(currency));
+}
+
+function currencyFlag(currency) {
+  const flags = { LAK:'🇱🇦', USD:'🇺🇸', THB:'🇹🇭', CNY:'🇨🇳' };
+  return flags[currency] || '';
+}
+
+function saveFXRates() {
+  const usd = parseFloat(document.getElementById('fx-usd').value);
+  const thb = parseFloat(document.getElementById('fx-thb').value);
+  const cny = parseFloat(document.getElementById('fx-cny').value);
+  if (!usd || !thb || !cny) { alert('ກະລຸນາໃສ່ອັດຕາແລກປ່ຽນໃຫ້ຄົບ'); return; }
+  fxRates = { USD: usd, THB: thb, CNY: cny };
+  apiSave('k2_fxrates', fxRates);
+  previewFX('usd'); previewFX('thb'); previewFX('cny');
+  alert('✅ ບັນທຶກອັດຕາແລກປ່ຽນສຳເລັດ!');
+}
+
+function loadFXRates() {
+  // fxRates already in memory
+  const usdEl = document.getElementById('fx-usd');
+  const thbEl = document.getElementById('fx-thb');
+  const cnyEl = document.getElementById('fx-cny');
+  if (usdEl) { usdEl.value = fxRates.USD; }
+  if (thbEl) { thbEl.value = fxRates.THB; }
+  if (cnyEl) { cnyEl.value = fxRates.CNY; }
+  previewFX('usd'); previewFX('thb'); previewFX('cny');
+}
+
+// ===== RESPONSIVE SIDEBAR =====
+function toggleSidebar() {
+  const sb  = document.querySelector('.sidebar');
+  const ov  = document.getElementById('sidebar-overlay');
+  const open = sb.classList.toggle('sidebar-open');
+  if (ov) ov.style.display = open ? 'block' : 'none';
+}
+function closeSidebar() {
+  const sb = document.querySelector('.sidebar');
+  const ov = document.getElementById('sidebar-overlay');
+  sb.classList.remove('sidebar-open');
+  if (ov) ov.style.display = 'none';
+}
+// Close sidebar on nav click (mobile)
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      if (window.innerWidth <= 640) closeSidebar();
+    });
+  });
+});
+
+function previewFX(cur) {
+  const inputs  = { usd:'fx-usd',  thb:'fx-thb',  cny:'fx-cny'  };
+  const labels  = { usd:'USD',     thb:'THB',     cny:'CNY'     };
+  const el   = document.getElementById(inputs[cur]);
+  const prev = document.getElementById('fx-' + cur + '-preview');
+  if (!el || !prev) return;
+  const val = parseFloat(el.value);
+  if (!val) { prev.textContent = ''; return; }
+  prev.textContent = '1 ' + labels[cur] + ' = ' + fmt(val) + ' ກີບ';
+}
+
+function buildFXStrip() {
+  // fxRates already in memory
+  const strip = document.getElementById('cc-fx-strip');
+  if (!strip) return;
+  const items = [
+    { flag:'🇺🇸', label:'USD', rate: fxRates.USD },
+    { flag:'🇹🇭', label:'THB', rate: fxRates.THB },
+    { flag:'🇨🇳', label:'CNY', rate: fxRates.CNY },
+  ];
+  strip.innerHTML = items.map(function(i) {
+    return '<div style="display:flex;align-items:center;gap:6px;background:var(--primary-light);border:1px solid #c3d4f7;border-radius:10px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--primary)">' +
+      i.flag + ' 1 ' + i.label + ' = <span style="color:var(--gray-700);margin-left:4px">' + fmt(i.rate) + ' ກີບ</span></div>';
+  }).join('');
+}
+
+function fmtOrig(amount, currency) {
+  if (currency === 'LAK' || !currency) return fmt(amount) + ' ກີບ';
+  const kip = toKIP(amount, currency);
+  return currencyFlag(currency) + ' ' + fmt(amount) + ' ' + currency +
+    ' <span style="font-size:11px;color:var(--gray-400)">(≈' + fmt(kip) + ' ກີບ)</span>';
+}
+
+// ===== PRINT / PDF =====
+let _printType = 'cashcheck';
+let _printEmpId = null;
+let _printSize = 'a4';
+
+function openPrintModal(type, empId) {
+  _printType  = type || 'cashcheck';
+  _printEmpId = empId || null;
+  document.getElementById('print-modal').classList.add('show');
+}
+function closePrintModal() { document.getElementById('print-modal').classList.remove('show'); }
+
+function selectPrintSize(size) {
+  _printSize = size;
+  const a4El = document.getElementById('print-opt-a4');
+  const thEl = document.getElementById('print-opt-thermal');
+  const noteEl = document.getElementById('print-preview-note');
+  if (size === 'a4') {
+    a4El.style.border = '2px solid var(--primary)'; a4El.style.background = 'var(--primary-light)';
+    thEl.style.border = '2px solid var(--gray-300)'; thEl.style.background = 'var(--gray-50)';
+    noteEl.innerHTML  = '📄 ຂະໜາດ A4 ເໝາະສຳລັບ ລາຍງານ ຫຼື ພິມສ່ວນຕົວ';
+    noteEl.style.background = 'var(--primary-light)'; noteEl.style.color = 'var(--primary-dark)';
+  } else {
+    thEl.style.border = '2px solid var(--primary)'; thEl.style.background = 'var(--primary-light)';
+    a4El.style.border = '2px solid var(--gray-300)'; a4El.style.background = 'var(--gray-50)';
+    noteEl.innerHTML  = '🧾 Thermal 80mm ເໝາະສຳລັບ ເຄື່ອງພິມໃບບິນ (Receipt Printer)';
+    noteEl.style.background = 'var(--warning-light)'; noteEl.style.color = '#92400e';
+  }
+}
+
+function executePrint() {
+  closePrintModal();
+  if (_printType === 'cashcheck') printCashcheckDoc(_printSize);
+  else if (_printType === 'payroll') printPayrollDoc(_printEmpId, _printSize);
+}
+
+function printCashcheckDoc(size) {
+  const s = getCCSession(currentCCSessionId);
+  if (!s) { alert('ກະລຸນາເປີດຮອບເຊັກເງິນກ່ອນ'); return; }
+  const c = calcCC(s);
+  const shiftLabels = { morning:'ເຊົ້າ', afternoon:'ບ່າຍ', evening:'ແລງ' };
+  const statusLabels = { open:'ເປີດຢູ່', submitted:'ລໍຮັບ', approved:'ຮັບແລ້ວ' };
+  const isA4 = size === 'a4';
+
+  const css = isA4 ? `
+    @page { size: A4; margin: 15mm; }
+    body { font-family: 'Noto Serif Lao','Segoe UI',serif; font-size: 12pt; max-width: 180mm; margin: 0 auto; color: #111; }
+    .title { font-size: 18pt; font-weight: 800; text-align: center; color: #1a56db; margin-bottom: 4px; }
+    .sub { text-align: center; color: #6b7280; font-size: 10pt; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 11pt; }
+    th { background: #f3f4f6; padding: 7px 10px; text-align: left; font-size: 10pt; border-bottom: 2px solid #e5e7eb; }
+    td { padding: 7px 10px; border-bottom: 1px solid #e5e7eb; }
+    .total-row td { font-weight: 800; font-size: 13pt; background: #f0fdf4; border-top: 2px solid #0e9f6e; }
+    .section-title { font-weight: 700; margin: 14px 0 6px; font-size: 12pt; color: #1a56db; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; font-size: 11pt; }
+    .info-item { display: flex; gap: 8px; } .info-lbl { font-weight: 700; color: #6b7280; min-width: 80px; }
+    .net-box { background: linear-gradient(135deg,#0e9f6e,#057a55); color: #fff; border-radius: 10px; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+    .net-box .lbl { font-size: 13pt; font-weight: 700; } .net-box .val { font-size: 22pt; font-weight: 800; }
+    .sign-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+    .sign-box { text-align: center; font-size: 10pt; } .sign-line { margin-top: 36px; border-top: 1px solid #9ca3af; padding-top: 4px; }
+  ` : `
+    @page { size: 80mm auto; margin: 3mm 2mm; }
+    body { font-family: 'Noto Serif Lao','Courier New',monospace; font-size: 9pt; width: 74mm; margin: 0 auto; color: #000; }
+    .title { font-size: 12pt; font-weight: 800; text-align: center; margin-bottom: 2px; }
+    .sub { text-align: center; font-size: 8pt; color: #555; margin-bottom: 8px; }
+    .divider { border: none; border-top: 1px dashed #999; margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+    td { padding: 2px 0; } td:last-child { text-align: right; }
+    .total-row td { font-weight: 800; border-top: 1px solid #000; padding-top: 4px; font-size: 10pt; }
+    .section-title { font-weight: 700; font-size: 9pt; margin: 6px 0 2px; }
+    .net-box { text-align: center; margin: 8px 0; border: 2px solid #000; padding: 6px; }
+    .net-box .lbl { font-size: 9pt; } .net-box .val { font-size: 14pt; font-weight: 800; }
+    .sign-row { display: flex; justify-content: space-between; margin-top: 20px; font-size: 8pt; }
+    .sign-box { text-align: center; } .sign-line { margin-top: 20px; border-top: 1px solid #000; padding-top: 2px; width: 24mm; }
+  `;
+
+  const transferRows = (s.transfers||[]).map(t => `<tr><td>${t.ref}</td><td style="text-align:right">${t.currency!=='LAK'&&t.originalAmount?fmt(t.originalAmount)+' '+t.currency+' ≈ ':' '}${fmt(t.amount)} ກີບ</td></tr>`).join('');
+  const debtRows     = (s.debts||[]).map(t    => `<tr><td>${t.name} ${t.note?'('+t.note+')':''}</td><td style="text-align:right">${fmt(t.amount)} ກີບ</td></tr>`).join('');
+  const returnRows   = (s.returns||[]).map(t  => `<tr><td>${t.name} ${t.note?'('+t.note+')':''}</td><td style="text-align:right">${fmt(t.amount)} ກີບ</td></tr>`).join('');
+  const expRows      = (s.expenses||[]).map(t => `<tr><td>${t.desc}</td><td style="text-align:right">${fmt(t.amount)} ກີບ</td></tr>`).join('');
+
+  const posPart = s.posTotalSales ? (isA4
+    ? `<div class="info-item"><span class="info-lbl">ຍອດ POS:</span><span>${fmt(s.posTotalSales)} ກີບ</span></div>`
+    : `<tr><td>ຍອດ POS</td><td>${fmt(s.posTotalSales)} ກີບ</td></tr>`) : '';
+
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ເຊັກເງິນ — ${s.cashierName}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Lao:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>${css}</style></head><body>
+  <div class="title">ສະຫຼຸບຮອບ Cashier</div>
+  <div class="sub">K2 — ລະບົບຄຸ້ມຄອງ</div>
+  ${isA4 ? `
+  <div class="info-grid">
+    <div class="info-item"><span class="info-lbl">Cashier:</span><span>${s.cashierName}</span></div>
+    <div class="info-item"><span class="info-lbl">ວັນທີ່:</span><span>${s.date}</span></div>
+    <div class="info-item"><span class="info-lbl">ຮອບ:</span><span>${shiftLabels[s.shift]||s.shift}</span></div>
+    <div class="info-item"><span class="info-lbl">ສະຖານະ:</span><span>${statusLabels[s.status]||s.status}</span></div>
+    ${posPart}
+    ${s.note?`<div class="info-item" style="grid-column:1/-1"><span class="info-lbl">ໝາຍເຫດ:</span><span>${s.note}</span></div>`:''}
+  </div>` : `
+  <hr class="divider">
+  <table>
+    <tr><td>Cashier</td><td>${s.cashierName}</td></tr>
+    <tr><td>ວັນທີ່</td><td>${s.date}</td></tr>
+    <tr><td>ຮອບ</td><td>${shiftLabels[s.shift]||s.shift}</td></tr>
+    ${posPart}
+  </table><hr class="divider">`}
+
+  <div class="section-title">💵 ລາຍຮັບ</div>
+  <table>
+    <tr${isA4?' class=""':''}><td>ເງິນສົດ</td><td style="text-align:right">${s.cashSalesOriginal&&s.cashSalesCurrency!=='LAK'?fmt(s.cashSalesOriginal)+' '+s.cashSalesCurrency+' ≈ ':' '}${fmt(s.cashSales)} ກີບ</td></tr>
+    ${transferRows || `<tr><td colspan="2" style="color:#9ca3af;font-size:10pt">ບໍ່ມີລາຍການໂອນ</td></tr>`}
+    ${debtRows}
+    <tr class="total-row"><td>ລວມ</td><td style="text-align:right">${fmt(c.gross + c.totalDebts)} ກີບ</td></tr>
+  </table>
+
+  ${(s.returns||[]).length||(s.expenses||[]).length ? `
+  <div class="section-title">📤 ການຫັກ</div>
+  <table>
+    ${returnRows}${expRows}
+    <tr class="total-row"><td>ລວມຫັກ</td><td style="text-align:right">${fmt(c.deductions)} ກີບ</td></tr>
+  </table>` : ''}
+
+  <div class="net-box">
+    <div class="lbl">💰 ຍອດສຸດທິ (NET)</div>
+    <div class="val">${fmt(c.net)} ກີບ</div>
+  </div>
+
+  <div class="sign-row">
+    <div class="sign-box"><div class="sign-line">ລາຍເຊັນ Cashier</div></div>
+    <div class="sign-box"><div class="sign-line">ລາຍເຊັນຜູ້ຮັບ</div></div>
+  </div>
+  </body></html>`;
+
+  const w = window.open('', '_blank', 'width=900,height=700');
+  w.document.write(html);
+  w.document.close();
+  setTimeout(() => w.print(), 600);
+}
+
+function printPayrollDoc(empId, size) {
+  const emp = employees.find(e => e.id === empId);
+  if (!emp) { alert('ກະລຸນາເລືອກພະນັກງານກ່ອນ'); return; }
+  const p = calcPayroll(emp);
+  const m = getMonthNames()[parseInt(document.getElementById('global-month').value)-1];
+  const y = document.getElementById('global-year').value;
+  const isA4 = size === 'a4';
+
+  // Advances this month
+  const curYM = y + '-' + String(document.getElementById('global-month').value).padStart(2,'0');
+  const advTotal = advances.filter(a => a.empId === emp.id && (a.date||'').startsWith(curYM)).reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
+  const finalNet = p.netPay - advTotal;
+
+  const css = isA4 ? `
+    @page { size: A4; margin: 15mm; }
+    body { font-family:'Noto Serif Lao','Segoe UI',serif; font-size:12pt; max-width:180mm; margin:0 auto; color:#111; }
+    h1 { font-size:20pt; font-weight:800; text-align:center; color:#1a56db; }
+    .sub { text-align:center; color:#6b7280; font-size:10pt; margin-bottom:20px; }
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:11pt; margin-bottom:16px; }
+    .info-item { display:flex; gap:8px; } .lbl { font-weight:700; color:#6b7280; min-width:90px; }
+    table { width:100%; border-collapse:collapse; }
+    th { background:#f3f4f6; padding:8px 12px; text-align:left; font-size:10pt; }
+    td { padding:8px 12px; border-bottom:1px solid #e5e7eb; }
+    .income-head td { background:#f0fdf4; font-weight:800; color:#057a55; }
+    .deduct-head td { background:#fde8e8; font-weight:800; color:#c81e1e; }
+    .total-row td { font-weight:800; background:#f3f4f6; }
+    .net-box { background:linear-gradient(135deg,#0e9f6e,#057a55); color:#fff; border-radius:10px; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+    .net-box .lbl2 { font-size:14pt; font-weight:700; } .net-box .val { font-size:24pt; font-weight:800; }
+    .sign-row { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:36px; text-align:center; font-size:10pt; }
+    .sign-line { margin-top:40px; border-top:1px solid #9ca3af; padding-top:4px; }
+  ` : `
+    @page { size: 80mm auto; margin: 3mm 2mm; }
+    body { font-family:'Noto Serif Lao','Courier New',monospace; font-size:9pt; width:74mm; margin:0 auto; }
+    h1 { font-size:11pt; font-weight:800; text-align:center; margin-bottom:1px; }
+    .sub { text-align:center; font-size:8pt; color:#555; }
+    hr { border:none; border-top:1px dashed #999; margin:5px 0; }
+    table { width:100%; border-collapse:collapse; font-size:8.5pt; }
+    td { padding:2px 0; } td:last-child { text-align:right; }
+    .total-row td { font-weight:800; border-top:1px solid #000; padding-top:3px; }
+    .net-box { text-align:center; border:2px solid #000; padding:6px; margin:8px 0; }
+    .net-box .val { font-size:14pt; font-weight:800; }
+    .sign-row { display:flex; justify-content:space-between; margin-top:20px; font-size:8pt; }
+    .sign-line { margin-top:18px; border-top:1px solid #000; width:22mm; text-align:center; padding-top:2px; }
+  `;
+
+  const incomeRows = [
+    ['ເງິນເດືອນພື້ນຖານ', p.base],
+    p.posAllow     ? ['ຄ່າຕຳແໜ່ງ',  p.posAllow]    : null,
+    p.transAllow   ? ['ຄ່າເດີນທາງ', p.transAllow]  : null,
+    p.utilAllow    ? ['ຄ່ານ້ຳ/ໄຟ',   p.utilAllow]   : null,
+    p.ot           ? ['ໂອທີ',        p.ot]          : null,
+    p.holidayPay   ? ['ວັນທິດ',      p.holidayPay]  : null,
+    p.bonus        ? ['ໂບນັດ',       p.bonus]       : null,
+    p.diligenceAllow? ['ຂະຫຍັນ',    p.diligenceAllow] : null,
+    p.specialAllow ? ['ພະເສດ',       p.specialAllow]: null,
+  ].filter(Boolean);
+
+  const deductRows = [
+    p.absentTotal  ? [`ຂາດ ${p.absentDays}ວັນ`, p.absentTotal] : null,
+    p.errorDeduct  ? ['ຕັດ (ຜິດ)',    p.errorDeduct] : null,
+    p.otherDeduct  ? ['ຫັກອື່ນໆ',     p.otherDeduct] : null,
+    advTotal       ? ['ເບີກລ່ວງໜ້າ', advTotal]       : null,
+  ].filter(Boolean);
+
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>ໃບຈ່າຍ — ${emp.firstname} ${emp.lastname}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Lao:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>${css}</style></head><body>
+  <h1>ໃບຈ່າຍເງິນເດືອນ</h1>
+  <div class="sub">${m} ${y}</div>
+  ${isA4 ? `
+  <div class="info-grid">
+    <div class="info-item"><span class="lbl">ລະຫັດ:</span><span>${emp.code}</span></div>
+    <div class="info-item"><span class="lbl">ຊື່:</span><span>${emp.firstname} ${emp.lastname}</span></div>
+    <div class="info-item"><span class="lbl">ຕຳແໜ່ງ:</span><span>${emp.position||'-'}</span></div>
+    <div class="info-item"><span class="lbl">ພະແນກ:</span><span>${emp.dept||'-'}</span></div>
+  </div>` : `<hr>
+  <table>
+    <tr><td>${emp.code}</td><td>${emp.firstname} ${emp.lastname}</td></tr>
+    <tr><td>${emp.position||''}</td><td>${emp.dept||''}</td></tr>
+  </table><hr>`}
+  <table>
+    <tr class="income-head"><td colspan="2">📥 ລາຍຮັບ</td></tr>
+    ${incomeRows.map(([l,v])=>`<tr><td>${l}</td><td style="text-align:right">${fmt(v)} ກີບ</td></tr>`).join('')}
+    <tr class="total-row"><td>ລວມ</td><td style="text-align:right">${fmt(p.grossIncome)} ກີບ</td></tr>
+    ${deductRows.length ? `
+    <tr class="deduct-head"><td colspan="2">📤 ການຫັກ</td></tr>
+    ${deductRows.map(([l,v])=>`<tr><td>${l}</td><td style="text-align:right">- ${fmt(v)} ກີບ</td></tr>`).join('')}
+    <tr class="total-row"><td>ລວມຫັກ</td><td style="text-align:right">- ${fmt(p.totalDeductions + advTotal)} ກີບ</td></tr>` : ''}
+  </table>
+  <div class="net-box">
+    ${isA4 ? '<div class="lbl2">💵 ເງິນສຸດທິ (NET PAY)</div>' : '<div>NET PAY</div>'}
+    <div class="val">${fmt(finalNet)} ກີບ</div>
+  </div>
+  <div class="sign-row">
+    <div ${isA4?'':''}>
+      <div class="sign-line">${isA4?'ລາຍເຊັນຜູ້ຈ່າຍ':'ຜູ້ຈ່າຍ'}</div>
+    </div>
+    <div>
+      <div class="sign-line">${emp.firstname} ${emp.lastname}</div>
+    </div>
+  </div>
+  </body></html>`;
+
+  const w = window.open('', '_blank', 'width=900,height=700');
+  w.document.write(html);
+  w.document.close();
+  setTimeout(() => w.print(), 600);
+}
+</script>
+</body>
+</html>
